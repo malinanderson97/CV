@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,7 +33,7 @@
             overflow-x: hidden;
             /* Subtle grid background */
             background-image: linear-gradient(var(--surface) 1px, transparent 1px),
-                              linear-gradient(90deg, var(--surface) 1px, transparent 1px);
+                linear-gradient(90deg, var(--surface) 1px, transparent 1px);
             background-size: 40px 40px;
         }
 
@@ -139,7 +140,8 @@
         .experience-item::before {
             content: '';
             position: absolute;
-            top: 0; left: 0;
+            top: 0;
+            left: 0;
             width: 2px;
             height: 0;
             background: var(--accent);
@@ -252,20 +254,54 @@
         }
 
         @media (max-width: 768px) {
-            h1 { font-size: 3rem; }
-            .container { padding: 60px 20px; }
+            h1 {
+                font-size: 3rem;
+            }
+
+            .container {
+                padding: 60px 20px;
+            }
         }
 
         @media print {
-            body { background: white; color: black; background-image: none; }
-            .experience-item { background: none; border: none; border-bottom: 1px solid #ccc; padding: 15px 0; margin-bottom: 20px; }
-            .experience-item::before, #glow, h2::before { display: none; }
-            h1, h2, .item-title { color: black; }
-            .reveal { opacity: 1; transform: none; }
-            .skill-category { break-inside: avoid; }
+            body {
+                background: white;
+                color: black;
+                background-image: none;
+            }
+
+            .experience-item {
+                background: none;
+                border: none;
+                border-bottom: 1px solid #ccc;
+                padding: 15px 0;
+                margin-bottom: 20px;
+            }
+
+            .experience-item::before,
+            #glow,
+            h2::before {
+                display: none;
+            }
+
+            h1,
+            h2,
+            .item-title {
+                color: black;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .skill-category {
+                break-inside: avoid;
+            }
         }
     </style>
 </head>
+
 <body>
     <div id="glow"></div>
     <div class="container">
@@ -282,7 +318,11 @@
         <section class="reveal">
             <h2>Professional Summary</h2>
             <p class="summary-text">
-                Second-year Politics, Philosophy & Economics (PPE) student and Cultural Policy Researcher combining rigorous academic methodologies with hands-on experience in market research, digital strategy, and business operations. Adept at applying quantitative concepts and structured logic to real-world projects, from independent application development to event management. Seeking to leverage quantitative analysis, structural analysis, and executive writing skills to support policy, research, or operational projects.
+                Second-year Politics, Philosophy & Economics (PPE) student combining rigorous academic methodologies
+                with a practical understanding of Generative AI and agentic systems. Adept at bridging the gap between
+                complex economic theories, technical AI workflows, and clear communication. Seeking to leverage my
+                background in structural logic, executive writing, and AI-assisted project execution to support
+                operational, governance, or research projects.
             </p>
         </section>
 
@@ -295,8 +335,12 @@
                 </div>
                 <ul>
                     <li>Full-time student at a Russell Group University, currently averaging a First-Class Honours.</li>
-                    <li><strong>Key Methodologies:</strong> Quantitative data analysis, economic modeling, structural institutional analysis, and formal logic.</li>
-                    <li><strong>Selected First-Class Module Results:</strong> Introduction to Mathematics for Finance and Economics (87%), Advanced Macroeconomics (81%), Reason and Argument (80%), Phenomenology (76%), alongside strong averages across all Macroeconomics (80%) and Microeconomics (75%) modules.</li>
+                    <li><strong>Key Methodologies:</strong> Quantitative and qualitative analysis, economic modeling,
+                        structural institutional analysis, and formal logic.</li>
+                    <li><strong>Selected First-Class Module Results:</strong> Introduction to Mathematics for Finance
+                        and Economics (87%), Advanced Macroeconomics (81%), Reason and Argument (80%), Phenomenology
+                        (76%), alongside strong averages across all Macroeconomics (80%) and Microeconomics (75%)
+                        modules.</li>
                 </ul>
             </div>
         </section>
@@ -310,10 +354,16 @@
                     <span class="item-date">May 2026 - Present</span>
                 </div>
                 <ul>
-                    <li>Developed an interactive economic simulation tool translating Blanchard’s IS-MP-PC textbook models into a live, parameter-driven computational engine for intermediate learners.</li>
-                    <li>Modeled complex economic relationships computationally, calculating derived multipliers and reduced-form responses across goods markets, monetary policy, and exchange rate dynamics.</li>
-                    <li>Implemented mathematical assertions and testing scripts to rigorously verify that the tool's computational outputs reconciled perfectly with theoretical textbook derivations.</li>
-                    <li>Designed data-driven visualizations to map complex theoretical concepts into intuitive, interactive learning modules.</li>
+                    <li>Leveraged agentic AI systems and LLMs to architect and develop a zero-dependency interactive
+                        economic simulation tool, translating Blanchard’s IS-MP-PC textbook models into a live
+                        computational engine.</li>
+                    <li>Combined domain expertise in macroeconomics with AI-assisted workflows to model complex
+                        relationships, calculate derived multipliers, and manage application state.</li>
+                    <li>Acted as the technical communicator and prompt engineer, translating academic economic
+                        requirements into strict logic constraints for the AI to generate functioning mathematical
+                        assertions and UI mechanics.</li>
+                    <li>Designed data-driven visualizations to map complex theoretical concepts into intuitive,
+                        interactive learning modules for intermediate learners.</li>
                 </ul>
             </div>
 
@@ -323,8 +373,10 @@
                     <span class="item-date">Oct 2024 - Present</span>
                 </div>
                 <ul>
-                    <li>Manage end-to-end e-commerce operations, including inventory sourcing, dynamic pricing, and customer relations.</li>
-                    <li>Apply applied microeconomic principles to analyze market trends, optimize profit margins, and identify high-demand, low-supply retail niches.</li>
+                    <li>Manage end-to-end e-commerce operations, including inventory sourcing, dynamic pricing, and
+                        customer relations.</li>
+                    <li>Apply applied microeconomic principles to analyze market trends, optimize profit margins, and
+                        identify high-demand, low-supply retail niches.</li>
                 </ul>
             </div>
 
@@ -336,7 +388,8 @@
                 <ul>
                     <li>Provide regular performance reports and extract actionable insights using Google Analytics.</li>
                     <li>Collaborate with content teams to research and produce thought leadership content.</li>
-                    <li>Manage strategic campaigns, successfully driving a 30% increase in website traffic and generating 25% more leads.</li>
+                    <li>Manage strategic campaigns, successfully driving a 30% increase in website traffic and
+                        generating 25% more leads.</li>
                 </ul>
             </div>
 
@@ -357,9 +410,12 @@
                     <span class="item-date">Sep 2022 - Mar 2023</span>
                 </div>
                 <ul>
-                    <li>Conducted in-depth market research and devised a comprehensive strategic plan for a Web3 digital collection.</li>
-                    <li>Authored website copy, launched a blog series, and created interactive content to successfully drive audience engagement.</li>
-                    <li>Grew digital audience from 0 to 28K in under a month and secured the #4 trending spot on popular marketplaces.</li>
+                    <li>Conducted in-depth market research and devised a comprehensive strategic plan for a Web3 digital
+                        collection.</li>
+                    <li>Authored website copy, launched a blog series, and created interactive content to successfully
+                        drive audience engagement.</li>
+                    <li>Grew digital audience from 0 to 28K in under a month and secured the #4 trending spot on popular
+                        marketplaces.</li>
                 </ul>
             </div>
 
@@ -369,9 +425,12 @@
                     <span class="item-date">Mar 2019 - Sep 2020</span>
                 </div>
                 <ul>
-                    <li>Managed multimedia resources, technical workflows, budgeting, and end-to-end project execution.</li>
-                    <li>Utilized innovative software applications to optimize operational efficiency, reducing programming time from one month to under a week.</li>
-                    <li>Delivered projects for high-profile clients including British Airways and RHS Hampton Court Garden Festival.</li>
+                    <li>Managed multimedia resources, technical workflows, budgeting, and end-to-end project execution.
+                    </li>
+                    <li>Utilized innovative software applications to optimize operational efficiency, reducing
+                        programming time from one month to under a week.</li>
+                    <li>Delivered projects for high-profile clients including British Airways and RHS Hampton Court
+                        Garden Festival.</li>
                 </ul>
             </div>
         </section>
@@ -380,14 +439,14 @@
             <h2>Core Competencies</h2>
             <div class="skills-grid">
                 <div class="skill-category">
-                    <h3>Research & Analysis</h3>
+                    <h3>Economics & AI</h3>
                     <div>
-                        <span class="skill-tag">Market Research</span>
-                        <span class="skill-tag">Quantitative Methodologies</span>
-                        <span class="skill-tag">Web & Digital Analytics</span>
+                        <span class="skill-tag">Agentic AI Workflows</span>
+                        <span class="skill-tag">Generative AI Application</span>
+                        <span class="skill-tag">Technical Communication</span>
                         <span class="skill-tag">Macroeconomic Modeling</span>
-                        <span class="skill-tag">IS-LM/IS-MP-PC</span>
-                        <span class="skill-tag">Comparative Statics</span>
+                        <span class="skill-tag">Prompt Engineering</span>
+                        <span class="skill-tag">Applied Microeconomics</span>
                     </div>
                 </div>
                 <div class="skill-category">
@@ -422,7 +481,7 @@
         // Mouse tracking glow effect
         const glow = document.getElementById('glow');
         let isMouseMoving = false;
-        
+
         document.addEventListener('mousemove', (e) => {
             isMouseMoving = true;
             glow.style.left = e.clientX + 'px';
@@ -460,4 +519,5 @@
         });
     </script>
 </body>
+
 </html>
