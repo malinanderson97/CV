@@ -11,7 +11,7 @@ September 2024 - Present
 
 * Full-time student at a Russell Group University, currently averaging a First-Class Honours.
 * **Key Methodologies:** Quantitative data analysis, economic modeling, structural institutional analysis, and formal logic.
-* **Selected First-Class Module Results:** Macroeconomics 1 (94%), Introduction to Mathematics for Finance and Economics (87%), Reason and Argument (80%), Microeconomics 1 (78%), Microeconomics 2 (73%), and European Politics (72%).
+* **Selected First-Class Module Results:** Introduction to Mathematics for Finance and Economics (87%), Advanced Macroeconomics (81%), Reason and Argument (80%), Phenomenology (76%), alongside strong averages across all Macroeconomics (80%) and Microeconomics (75%) modules.
 
 ## Relevant Professional Experience
 
