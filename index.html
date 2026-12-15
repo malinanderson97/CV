@@ -4,300 +4,452 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Malin Anderson - PPE, Sussex University</title>
-    <meta name="description" content="Malin Anderson: third-year PPE student at Sussex University, builder of Economo, Chat Together and other small digital businesses.">
+    <title>Malin Anderson - Economics & Cultural Policy</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0b0e14;
-            --fg: #e8ebf0;
-            --mute: #8b95a5;
-            --rule: #1f2633;
-            --accent: #00e0f0;
-            --font-d: 'Space Grotesk', system-ui, sans-serif;
-            --font-b: 'Inter', system-ui, sans-serif;
-            color-scheme: dark;
+            --bg-color: #0b0e14;
+            --surface: #151a24;
+            --surface-hover: #1c2331;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #00f0ff;
+            --accent-glow: rgba(0, 240, 255, 0.15);
         }
 
-        @media (prefers-color-scheme: light) {
-            :root {
-                --bg: #f7f7f5;
-                --fg: #15181d;
-                --mute: #5a6270;
-                --rule: #dcdfe3;
-                --accent: #0077a8;
-                color-scheme: light;
-            }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
         }
-
-        * { box-sizing: border-box; }
-
-        html { -webkit-text-size-adjust: 100%; }
 
         body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--fg);
-            font: 14px/1.6 var(--font-b);
-            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Subtle grid background */
+            background-image: linear-gradient(var(--surface) 1px, transparent 1px),
+                linear-gradient(90deg, var(--surface) 1px, transparent 1px);
+            background-size: 40px 40px;
         }
 
-        #trail {
+        /* Mouse tracking glow */
+        #glow {
             position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
             pointer-events: none;
-            z-index: 0;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            transition: opacity 0.3s;
         }
 
-        main {
-            position: relative;
-            z-index: 1;
-            max-width: 780px;
+        .container {
+            max-width: 900px;
             margin: 0 auto;
-            padding: 72px 28px 96px;
+            padding: 100px 40px;
+            position: relative;
         }
 
-        header { margin-bottom: 40px; }
+        header {
+            margin-bottom: 80px;
+        }
 
-        .eyebrow {
-            font: 600 11px/1.4 var(--font-d);
+        .role-eyebrow {
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: .14em;
+            letter-spacing: 0.2em;
             color: var(--accent);
-            margin: 0 0 14px;
+            margin-bottom: 20px;
+            display: block;
         }
 
         h1 {
-            font: 600 40px/1.05 var(--font-d);
-            letter-spacing: -.03em;
-            margin: 0 0 16px;
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 30px;
         }
 
-        .contact {
+        .contact-info {
             display: flex;
+            gap: 30px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
             flex-wrap: wrap;
-            gap: 4px 22px;
-            color: var(--mute);
-            font-size: 13px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
+            border-top: 1px solid var(--surface);
+            padding-top: 20px;
         }
 
-        .contact li { padding-left: 0; margin: 0; }
-        .contact li::before { display: none; }
-
-        .contact a { color: inherit; text-decoration: none; }
-        .contact a:hover { color: var(--accent); }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
         section {
-            display: grid;
-            grid-template-columns: 170px minmax(0, 1fr);
-            gap: 8px 28px;
-            border-top: 1px solid var(--rule);
-            padding: 22px 0;
+            margin-bottom: 80px;
         }
 
         h2 {
-            font: 600 11px/1.5 var(--font-d);
-            text-transform: uppercase;
-            letter-spacing: .1em;
-            color: var(--accent);
-            margin: 3px 0 0;
+            font-size: 1.75rem;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
-        p { margin: 0 0 10px; max-width: 68ch; }
-        p:last-child { margin-bottom: 0; }
+        h2::before {
+            content: '';
+            display: block;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+        }
 
-        ul { margin: 0; padding: 0; list-style: none; }
+        .summary-text {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 800px;
+            font-weight: 300;
+        }
 
-        li {
+        .experience-item {
+            margin-bottom: 40px;
+            padding: 30px;
+            border: 1px solid var(--surface);
+            background: rgba(21, 26, 36, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
-            padding-left: 16px;
-            margin-bottom: 8px;
-            max-width: 68ch;
+            overflow: hidden;
         }
 
-        li:last-child { margin-bottom: 0; }
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.4s ease;
+        }
 
-        li::before {
+        .experience-item:hover {
+            background: var(--surface-hover);
+            transform: translateY(-5px);
+            border-color: rgba(0, 240, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .experience-item:hover::before {
+            height: 100%;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .item-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .item-date {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        ul li {
+            position: relative;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            padding-left: 20px;
+            line-height: 1.7;
+        }
+
+        ul li::before {
             content: '';
             position: absolute;
             left: 0;
-            top: .8em;
-            width: 7px;
+            top: 10px;
+            width: 6px;
             height: 1px;
             background: var(--accent);
         }
 
-        strong { font-weight: 600; }
-
-        @media (max-width: 600px) {
-            main { padding: 48px 20px 72px; }
-            h1 { font-size: 32px; }
-            section { grid-template-columns: 1fr; gap: 6px; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            #trail { display: none; }
+        .skill-category {
+            background: transparent;
+            border-top: 1px solid var(--surface);
+            padding-top: 20px;
+        }
+
+        .skill-category h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-radius: 2px;
+            margin: 0 8px 8px 0;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .item-desc {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .item-desc:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .container {
+                padding: 60px 20px;
+            }
         }
 
         @media print {
-            :root { --bg: #fff; --fg: #000; --mute: #444; --rule: #ccc; --accent: #0077a8; }
-            #trail { display: none; }
-            main { padding: 0; max-width: none; }
-            body { font-size: 11px; }
-            section { break-inside: avoid; padding: 14px 0; }
+            body {
+                background: white;
+                color: black;
+                background-image: none;
+            }
+
+            .experience-item {
+                background: none;
+                border: none;
+                border-bottom: 1px solid #ccc;
+                padding: 15px 0;
+                margin-bottom: 20px;
+            }
+
+            .experience-item::before,
+            #glow,
+            h2::before {
+                display: none;
+            }
+
+            h1,
+            h2,
+            .item-title {
+                color: black;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .skill-category {
+                break-inside: avoid;
+            }
         }
+
+        /* Smaller, sharper text */
+        body { font-size: 15px; }
+        .container { max-width: 820px; padding: 80px 36px; }
+        header { margin-bottom: 56px; }
+        .role-eyebrow { font-size: 0.72rem; margin-bottom: 14px; }
+        h1 { font-size: 3.25rem; margin-bottom: 22px; }
+        .contact-info { font-size: 0.85rem; }
+        section { margin-bottom: 56px; }
+        h2 { font-size: 1.35rem; margin-bottom: 26px; }
+        h2::before { width: 9px; height: 9px; }
+        .summary-text { font-size: 1rem; line-height: 1.7; font-weight: 400; }
+        .experience-item { padding: 22px 24px; margin-bottom: 18px; }
+        .item-header { margin-bottom: 12px; }
+        .item-title { font-size: 1.05rem; font-weight: 600; }
+        .item-desc, ul li { font-size: 0.9rem; line-height: 1.65; margin-bottom: 8px; }
+        .on-request { color: var(--accent); font-style: italic; }
+        .experience-item a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0, 240, 255, 0.35); }
+        .experience-item a:hover { border-bottom-color: var(--accent); }
+        @media (max-width: 768px) { h1 { font-size: 2.4rem; } .container { padding: 56px 20px; } }
     </style>
 </head>
 
 <body>
-    <canvas id="trail" aria-hidden="true"></canvas>
-    <main>
-        <header>
-            <p class="eyebrow">Politics, Philosophy &amp; Economics / Sussex University</p>
+    <div id="glow"></div>
+    <div class="container">
+        <header class="reveal">
+            <span class="role-eyebrow">Politics, Philosophy &amp; Economics / Sussex University</span>
             <h1>Malin Anderson</h1>
-            <ul class="contact">
-                <li>Brighton, England</li>
-                <li>07562248838</li>
-                <li><a href="mailto:malinanderson97@gmail.com">malinanderson97@gmail.com</a></li>
-            </ul>
+            <div class="contact-info">
+                <span class="contact-item">Brighton, England</span>
+                <span class="contact-item">07562248838</span>
+                <span class="contact-item">malinanderson97@gmail.com</span>
+            </div>
         </header>
 
-        <section>
+        <section class="reveal">
             <h2>Introduction</h2>
-            <div>
-                <p>Sussex University PPE student. In my third year as a PPE student at Sussex University, I currently specialise in Monetary Theory &amp; Policy, Financial Econometrics, and Ethics. Current average 72% (first class). Alongside my studies I co-founded the PPE society, built a number of small digital businesses, and enjoy salsa dancing on the weekends.</p>
-            </div>
+            <p class="summary-text">
+                Sussex University PPE student. In my third year as a PPE student at Sussex University, I currently specialise in Monetary Theory &amp; Policy, Financial Econometrics, and Ethics. Current average 72% (first class). Alongside my studies I co-founded the PPE society, built a number of small digital businesses, and enjoy salsa dancing on the weekends.
+            </p>
         </section>
 
         <section>
-            <h2>Economo</h2>
-            <div>
-                <p>Single-handedly built a fully working, and textbook faithful macroeconomic simulation engine. Faithfully mapped Olivier Blanchard’s IS-LM, PC, and UIP models into an interactive graphical application, including time dynamics and live equations.</p>
-                <p>Currently approaching Pearson to licence the product as part of their digital educational offering. Watch this space.</p>
-                <p>The project took well over six months of iteration, so with the knowledge I have gained in the development of Economo, I am working collaboratively with a professor at Sussex to create a workflow to assist other teachers in the creation of learning resources with AI.</p>
-            </div>
-        </section>
+            <h2 class="reveal">Projects &amp; Experience</h2>
 
-        <section>
-            <h2>Chat Together</h2>
-            <div>
-                <p>Built an app for the next generation of group based AI communication. Chat Together avoids the echo chamber effects of single-person AI use by bringing multiple people into one conversation. Be it a relationship, business partnership, or just friends, Chat Together brings b.o.b - the friendly AI agent into a conversation with constructive mediation.</p>
+            <div class="experience-item reveal">
+                <div class="item-header">
+                    <span class="item-title">Economo</span>
+                </div>
+                <p class="item-desc">Single-handedly built a fully working, and textbook faithful macroeconomic simulation engine. Faithfully mapped Olivier Blanchard’s IS-LM, PC, and UIP models into an interactive graphical application, including time dynamics and live equations.</p>
+                <p class="item-desc">Currently approaching Pearson to licence the product as part of their digital educational offering. Watch this space.</p>
+                <p class="item-desc">The project took well over six months of iteration, so with the knowledge I have gained in the development of Economo, I am working collaboratively with a professor at Sussex to create a workflow to assist other teachers in the creation of learning resources with AI.</p>
+                <p class="item-desc on-request">Demo available on request.</p>
             </div>
-        </section>
 
-        <section>
-            <h2>Put It on Boutique</h2>
-            <div>
-                <p>I started a small business sourcing and selling second-hand clothing. Originally as a solo practice, now expanded with two employees. As well as keeping clothes in circulation, we donate 5% of profits to Marie Curie Cancer research. Average net earnings of ~£700/month.</p>
+            <div class="experience-item reveal">
+                <div class="item-header">
+                    <span class="item-title">Chat Together</span>
+                </div>
+                <p class="item-desc">Built an app for the next generation of group based AI communication. Chat Together avoids the echo chamber effects of single-person AI use by bringing multiple people into one conversation. Be it a relationship, business partnership, or just friends, Chat Together brings b.o.b - the friendly AI agent into a conversation with constructive mediation.</p>
+                <p class="item-desc on-request">Demo available on request.</p>
             </div>
-        </section>
 
-        <section>
-            <h2>Digital Marketing Strategist</h2>
-            <div>
-                <p>Before university, I worked as a marketing manager for music festivals, apps, and a number of web3 products. Achieved high level of engagement and customer funnelling through the conception of novel, interactive social media campaigns generating at best &gt;50k Twitter followers within a three month timeframe.</p>
+            <div class="experience-item reveal">
+                <div class="item-header">
+                    <span class="item-title">Put It on Boutique</span>
+                </div>
+                <p class="item-desc">I started a small business sourcing and selling second-hand clothing. Originally as a solo practice, now expanded with two employees. As well as keeping clothes in circulation, we donate 5% of profits to Marie Curie Cancer research. Average net earnings of ~£700/month.</p>
+                <p class="item-desc"><a href="https://www.ebay.co.uk/usr/putitonboutique">ebay.co.uk/usr/putitonboutique</a></p>
             </div>
-        </section>
 
-        <section>
-            <h2>Currently in development</h2>
-            <div>
+            <div class="experience-item reveal">
+                <div class="item-header">
+                    <span class="item-title">Digital Marketing Strategist</span>
+                </div>
+                <p class="item-desc">Before university, I worked as a marketing manager for music festivals, apps, and a number of web3 products. Achieved high level of engagement and customer funnelling through the conception of novel, interactive social media campaigns generating at best &gt;50k Twitter followers within a three month timeframe.</p>
+            </div>
+
+            <div class="experience-item reveal">
+                <div class="item-header">
+                    <span class="item-title">Currently in development</span>
+                </div>
                 <ul>
-                    <li>A paper trading model built on S&amp;P 500 historical data.</li>
+                    <li>A paper trading model built on S&amp;P 500 historical data. Demo available on request.</li>
                     <li>A data analytics funnel system for the selection of statistical instruments, able to suggest and design a bespoke statistical analysis framework for a wide variety of brief requirements.</li>
                 </ul>
             </div>
-        </section>
 
-        <section>
-            <h2>Smaller projects</h2>
-            <div>
+            <div class="experience-item reveal">
+                <div class="item-header">
+                    <span class="item-title">Smaller projects</span>
+                </div>
                 <ul>
-                    <li><strong>Ready72:</strong> a site that allows people to instantly purchase all the emergency supplies as advised by the UK government.</li>
-                    <li><strong>Tracers:</strong> a small mobile finger racing game.</li>
+                    <li><strong>Ready72:</strong> a site that allows people to instantly purchase all the emergency supplies as advised by the UK government. <a href="https://ready72.uk">ready72.uk</a></li>
+                    <li><strong>Tracers:</strong> a small mobile finger racing game. <a href="https://tracers-two.vercel.app">tracers-two.vercel.app</a></li>
                 </ul>
             </div>
         </section>
-    </main>
+    </div>
 
     <script>
-        // Pointer ink trail: a smooth tapered stroke that follows the mouse (or a finger) and fades out,
-        // with a soft glow at the tip. Turned off for visitors who ask for reduced motion.
-        (function () {
-            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            var c = document.getElementById('trail'), x = c.getContext('2d');
-            var pts = [], LIFE = 700, dpr = 1, color = '#00e0f0', running = false;
+        // Mouse tracking glow effect
+        const glow = document.getElementById('glow');
+        let isMouseMoving = false;
 
-            function size() {
-                dpr = Math.min(window.devicePixelRatio || 1, 2);
-                c.width = innerWidth * dpr;
-                c.height = innerHeight * dpr;
-                x.setTransform(dpr, 0, 0, dpr, 0, 0);
-            }
+        document.addEventListener('mousemove', (e) => {
+            isMouseMoving = true;
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+            glow.style.opacity = '1';
+        });
 
-            function readColor() {
-                color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || color;
-            }
+        document.addEventListener('mouseleave', () => {
+            glow.style.opacity = '0';
+        });
 
-            function add(e) {
-                pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-                if (!running) { running = true; requestAnimationFrame(draw); }
-            }
+        // Scroll reveal animation using Intersection Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
 
-            function draw() {
-                var now = performance.now();
-                x.clearRect(0, 0, innerWidth, innerHeight);
-                while (pts.length && now - pts[0].t > LIFE) pts.shift();
-                if (!pts.length) { running = false; return; }
-
-                x.lineCap = 'round';
-                x.lineJoin = 'round';
-                x.strokeStyle = color;
-                x.fillStyle = color;
-
-                // Midpoint quadratic curves give a smooth line instead of straight segments.
-                for (var i = 1; i < pts.length - 1; i++) {
-                    var a = pts[i - 1], b = pts[i], n = pts[i + 1];
-                    var life = 1 - (now - b.t) / LIFE;
-                    x.globalAlpha = 0.55 * life * life;
-                    x.lineWidth = 0.75 + 4.5 * life;
-                    x.beginPath();
-                    x.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
-                    x.quadraticCurveTo(b.x, b.y, (b.x + n.x) / 2, (b.y + n.y) / 2);
-                    x.stroke();
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
                 }
+            });
+        }, observerOptions);
 
-                var p = pts[pts.length - 1], l = 1 - (now - p.t) / LIFE;
-                if (l > 0) {
-                    var g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, 26);
-                    g.addColorStop(0, color);
-                    g.addColorStop(1, 'transparent');
-                    x.globalAlpha = 0.18 * l;
-                    x.fillStyle = g;
-                    x.beginPath(); x.arc(p.x, p.y, 26, 0, 6.2832); x.fill();
-                    x.globalAlpha = 0.8 * l;
-                    x.fillStyle = color;
-                    x.beginPath(); x.arc(p.x, p.y, 2.5, 0, 6.2832); x.fill();
-                }
+        document.querySelectorAll('.reveal').forEach((element) => {
+            observer.observe(element);
+        });
 
-                x.globalAlpha = 1;
-                requestAnimationFrame(draw);
-            }
-
-            size();
-            readColor();
-            addEventListener('resize', size);
-            matchMedia('(prefers-color-scheme: light)').addEventListener('change', readColor);
-            addEventListener('pointermove', add, { passive: true });
-            addEventListener('pointerdown', add, { passive: true });
-        })();
+        // Add a slight stagger delay for experience items
+        document.querySelectorAll('.experience-item').forEach((item, index) => {
+            item.style.transitionDelay = `${(index % 3) * 0.1}s`;
+        });
     </script>
 </body>
 

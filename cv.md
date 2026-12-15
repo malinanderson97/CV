@@ -12,19 +12,25 @@ Currently approaching Pearson to licence the product as part of their digital ed
 
 The project took well over six months of iteration, so with the knowledge I have gained in the development of Economo, I am working collaboratively with a professor at Sussex to create a workflow to assist other teachers in the creation of learning resources with AI.
 
+*Demo available on request.*
+
 ## Chat Together
 Built an app for the next generation of group based AI communication. Chat Together avoids the echo chamber effects of single-person AI use by bringing multiple people into one conversation. Be it a relationship, business partnership, or just friends, Chat Together brings b.o.b - the friendly AI agent into a conversation with constructive mediation.
 
+*Demo available on request.*
+
 ## Put It on Boutique
 I started a small business sourcing and selling second-hand clothing. Originally as a solo practice, now expanded with two employees. As well as keeping clothes in circulation, we donate 5% of profits to Marie Curie Cancer research. Average net earnings of ~£700/month.
+
+[ebay.co.uk/usr/putitonboutique](https://www.ebay.co.uk/usr/putitonboutique)
 
 ## Digital Marketing Strategist
 Before university, I worked as a marketing manager for music festivals, apps, and a number of web3 products. Achieved high level of engagement and customer funnelling through the conception of novel, interactive social media campaigns generating at best >50k Twitter followers within a three month timeframe.
 
 ## Currently in development
-* A paper trading model built on S&P 500 historical data.
+* A paper trading model built on S&P 500 historical data. Demo available on request.
 * A data analytics funnel system for the selection of statistical instruments, able to suggest and design a bespoke statistical analysis framework for a wide variety of brief requirements.
 
 ## Smaller projects
-* **Ready72:** a site that allows people to instantly purchase all the emergency supplies as advised by the UK government.
-* **Tracers:** a small mobile finger racing game.
+* **Ready72:** a site that allows people to instantly purchase all the emergency supplies as advised by the UK government. [ready72.uk](https://ready72.uk)
+* **Tracers:** a small mobile finger racing game. [tracers-two.vercel.app](https://tracers-two.vercel.app)
