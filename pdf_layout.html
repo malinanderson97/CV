@@ -77,7 +77,7 @@
             position: relative;
             z-index: 1;
             overflow: hidden;
-            min-height: calc(297mm * 2); /* Force it to be exactly 2 pages tall so absolute bottom is truly at the bottom of page 2 */
+            height: 297mm; /* Exactly one A4 page so the footer art sits at the bottom */
         }
 
         /* HEADER */
@@ -248,6 +248,21 @@
             line-height: 1.2;
         }
 
+
+        /* One-page version: smaller text, tighter spacing */
+        .cv-container { padding: 12mm 15mm 0 15mm; }
+        header { margin-bottom: 6mm; padding-bottom: 5mm; }
+        h1 { font-size: 2.1rem; }
+        .role-eyebrow, .contact-info { font-size: 0.72rem; }
+        .grid-layout { margin-bottom: 6mm; }
+        .section-title { font-size: 0.8rem; }
+        .section-content { gap: 3.5mm; }
+        .summary-text { font-size: 0.76rem; line-height: 1.5; }
+        .item-title { font-size: 0.9rem; }
+        .item-desc, .item ul li { font-size: 0.72rem; line-height: 1.42; margin-bottom: 3px; }
+        .on-request { color: #00f0ff; font-style: italic; }
+        a { color: #00f0ff; text-decoration: none; }
+        .glow-3 { top: 650px; } .glow-4 { top: 820px; } .glow-5 { display: none; }
     </style>
 </head>
 <body>
@@ -290,6 +305,7 @@
                     <p class="item-desc">Single-handedly built a fully working, and textbook faithful macroeconomic simulation engine. Faithfully mapped Olivier Blanchard’s IS-LM, PC, and UIP models into an interactive graphical application, including time dynamics and live equations.</p>
                     <p class="item-desc">Currently approaching Pearson to licence the product as part of their digital educational offering. Watch this space.</p>
                     <p class="item-desc">The project took well over six months of iteration, so with the knowledge I have gained in the development of Economo, I am working collaboratively with a professor at Sussex to create a workflow to assist other teachers in the creation of learning resources with AI.</p>
+                    <p class="item-desc on-request">Demo available on request.</p>
                 </div>
 
                 <div class="item">
@@ -297,6 +313,7 @@
                         <div class="item-title">Chat Together</div>
                     </div>
                     <p class="item-desc">Built an app for the next generation of group based AI communication. Chat Together avoids the echo chamber effects of single-person AI use by bringing multiple people into one conversation. Be it a relationship, business partnership, or just friends, Chat Together brings b.o.b - the friendly AI agent into a conversation with constructive mediation.</p>
+                    <p class="item-desc on-request">Demo available on request.</p>
                 </div>
 
                 <div class="item">
@@ -304,6 +321,7 @@
                         <div class="item-title">Put It on Boutique</div>
                     </div>
                     <p class="item-desc">I started a small business sourcing and selling second-hand clothing. Originally as a solo practice, now expanded with two employees. As well as keeping clothes in circulation, we donate 5% of profits to Marie Curie Cancer research. Average net earnings of ~£700/month.</p>
+                    <p class="item-desc"><a href="https://www.ebay.co.uk/usr/putitonboutique">ebay.co.uk/usr/putitonboutique</a></p>
                 </div>
 
                 <div class="item">
@@ -313,19 +331,12 @@
                     <p class="item-desc">Before university, I worked as a marketing manager for music festivals, apps, and a number of web3 products. Achieved high level of engagement and customer funnelling through the conception of novel, interactive social media campaigns generating at best &gt;50k Twitter followers within a three month timeframe.</p>
                 </div>
 
-            </div>
-        </div>
-
-        <div class="grid-layout" style="break-before: page; padding-top: 15mm;">
-            <div class="section-title"></div> <!-- Empty Title Space to maintain alignment -->
-            <div class="section-content">
-
                 <div class="item">
                     <div class="item-header">
                         <div class="item-title">Currently in development</div>
                     </div>
                     <ul>
-                        <li>A paper trading model built on S&amp;P 500 historical data.</li>
+                        <li>A paper trading model built on S&amp;P 500 historical data. Demo available on request.</li>
                         <li>A data analytics funnel system for the selection of statistical instruments, able to suggest and design a bespoke statistical analysis framework for a wide variety of brief requirements.</li>
                     </ul>
                 </div>
@@ -335,8 +346,8 @@
                         <div class="item-title">Smaller projects</div>
                     </div>
                     <ul>
-                        <li><strong>Ready72:</strong> a site that allows people to instantly purchase all the emergency supplies as advised by the UK government.</li>
-                        <li><strong>Tracers:</strong> a small mobile finger racing game.</li>
+                        <li><strong>Ready72:</strong> a site that allows people to instantly purchase all the emergency supplies as advised by the UK government. <a href="https://ready72.uk">ready72.uk</a></li>
+                        <li><strong>Tracers:</strong> a small mobile finger racing game. <a href="https://tracers-two.vercel.app">tracers-two.vercel.app</a></li>
                     </ul>
                 </div>
 
@@ -344,7 +355,7 @@
         </div>
 
         <!-- Footer Art filling the bottom space -->
-        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 35mm; opacity: 0.6; z-index: -1;">
+        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 22mm; opacity: 0.6; z-index: -1;">
             <svg width="100%" height="100%" viewBox="0 0 400 60" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="artGrad" x1="0" y1="0" x2="0" y2="1">
