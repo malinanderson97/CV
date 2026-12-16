@@ -22,7 +22,7 @@ Built an app for the next generation of group based AI communication. Chat Toget
 ## Put It on Boutique
 I started a small business sourcing and selling second-hand clothing. Originally as a solo practice, now expanded with two employees. As well as keeping clothes in circulation, we donate 5% of profits to Marie Curie Cancer research. Average net earnings of ~£700/month.
 
-[ebay.co.uk/usr/putitonboutique](https://www.ebay.co.uk/usr/putitonboutique)
+[Vestiaire Collective shop](https://www.vestiairecollective.com/profile/29441705/)
 
 ## Digital Marketing Strategist
 Before university, I worked as a marketing manager for music festivals, apps, and a number of web3 products. Achieved high level of engagement and customer funnelling through the conception of novel, interactive social media campaigns generating at best >50k Twitter followers within a three month timeframe.
