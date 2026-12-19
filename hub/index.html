@@ -1,389 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Malin Anderson</title>
-<meta name="description" content="Malin Anderson: PPE student at Sussex, builder of Economo, Chat Together and other projects. CV, projects and contact.">
-<meta property="og:title" content="Malin Anderson">
-<meta property="og:description" content="Economics, policy and things I build.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Malin Anderson: PPE student at Sussex who builds macro simulators, AI apps and small businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#f3eee4; --paper-2:#ebe4d6; --ink:#16130f; --ink-soft:#5b544a;
-    --rule:#d6cdbb; --accent:#e4572e; --accent-2:#2a6f6b; --gold:#c9a227;
-    --serif:'Fraunces',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Inter',system-ui,sans-serif;
-  }
+  :root{--violet:#7c3aed;--sky:#0ea5e9;--rose:#f43f5e;--cyan:#22d3ee;--ink:#07060f}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.35;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{background:var(--ink);color:#eef;font-family:'Manrope',sans-serif;overflow-x:clip;min-height:100vh}
   a{color:inherit}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 
-  /* top bar */
-  .bar{position:sticky;top:0;z-index:40;background:rgba(243,238,228,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-  .mark{font-family:var(--serif);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
-  .mark span{color:var(--accent)}
-  nav a{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;margin-left:22px;color:var(--ink-soft);position:relative}
-  nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:1.5px;width:0;background:var(--accent);transition:width .3s}
-  nav a:hover{color:var(--ink)} nav a:hover::after{width:100%}
+  /* soft aurora layer */
+  .blobs{position:fixed;inset:0;z-index:-3;filter:blur(70px) saturate(1.3);opacity:.75}
+  .blobs i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+  .blobs i:nth-child(1){width:46vw;height:46vw;background:#6d28d9;left:-8vw;top:-10vw;animation:a 18s ease-in-out infinite alternate}
+  .blobs i:nth-child(2){width:38vw;height:38vw;background:var(--sky);right:-6vw;top:10vh;animation:a 22s ease-in-out infinite alternate-reverse}
+  .blobs i:nth-child(3){width:34vw;height:34vw;background:var(--rose);left:30vw;top:55vh;animation:a 26s ease-in-out infinite alternate}
+  .blobs i:nth-child(4){width:22vw;height:22vw;background:var(--cyan);left:60vw;top:70vh;animation:a 15s ease-in-out infinite alternate-reverse}
+  @keyframes a{to{transform:translate(12vw,8vh) scale(1.25)}}
 
-  /* ticker */
-  .ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:.78rem;padding:9px 0}
-  .ticker .track{display:inline-block;animation:tick 48s linear infinite}
-  .ticker span{margin:0 26px}
-  .ticker b{color:var(--gold);font-weight:600}
-  .ticker .up{color:#7fd8a8} .ticker .dn{color:#ff8a6b}
-  @keyframes tick{to{transform:translateX(-50%)}}
+  /* gooey lava layer: blobs merge and split like liquid */
+  .goo{position:fixed;inset:0;z-index:-2;filter:url(#goo);opacity:.6;pointer-events:none}
+  .goo b{position:absolute;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#38bdf8);will-change:transform}
+  .goo b.cur{background:linear-gradient(135deg,#f0abfc,#67e8f9);width:120px;height:120px;left:0;top:0;transition:none}
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-  /* hero */
-  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:72px 0 56px;border-bottom:1px solid var(--rule)}
-  .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:22px;display:flex;gap:10px;align-items:center}
-  .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 1.8s ease-in-out infinite}
-  @keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
-  h1{font-family:var(--serif);font-weight:300;font-size:clamp(3.2rem,8vw,6.4rem);line-height:.92;letter-spacing:-.045em}
-  h1 .line{display:block;overflow:hidden}
-  h1 .line > span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
-  h1 .line:nth-child(2) > span{animation-delay:.12s;font-style:italic;font-weight:500}
-  h1 em{color:var(--accent);font-style:normal}
-  @keyframes rise{to{transform:none}}
-  .lede{font-size:1.12rem;color:var(--ink-soft);max-width:34ch;margin:28px 0 32px}
-  .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{font-family:var(--mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:14px 20px;border:1.5px solid var(--ink);display:inline-flex;gap:10px;align-items:center;transition:transform .2s, box-shadow .2s, background .2s;background:var(--paper);cursor:pointer}
-  .btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
-  .btn.solid{background:var(--ink);color:var(--paper)}
-  .btn.solid:hover{box-shadow:3px 3px 0 var(--accent)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+  .logo{font-family:'Syne';font-weight:800;font-size:1.2rem;display:inline-block}
+  .logo:hover{animation:jelly .8s}
+  .pill{padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);text-decoration:none;font-size:.85rem;display:inline-block}
+  nav{display:flex;gap:10px}
+  nav .pill:hover{animation:jelly .7s}
 
-  /* chart */
-  .chart{position:relative;background:var(--paper-2);border:1.5px solid var(--ink);aspect-ratio:1/0.92;box-shadow:8px 8px 0 var(--ink)}
-  .chart canvas{width:100%;height:100%;display:block;cursor:crosshair}
-  .chart .cap{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:.7rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em}
-  .chart .read{position:absolute;right:14px;bottom:12px;font-family:var(--mono);font-size:.72rem;background:var(--ink);color:var(--paper);padding:6px 9px}
-  .chart .hint{position:absolute;right:14px;top:12px;font-family:var(--mono);font-size:.68rem;color:var(--accent)}
+  .hero{padding:11vh 0 6vh;text-align:center;position:relative}
+  .hero small{margin-bottom:26px}
+  /* morphing liquid orb behind the name */
+  .orb{position:absolute;left:50%;top:52%;width:min(560px,80vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;
+    background:conic-gradient(from 0deg,#7c3aed,#0ea5e9,#22d3ee,#f43f5e,#7c3aed);filter:blur(28px);opacity:.55;
+    border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:morph 11s ease-in-out infinite,spin 24s linear infinite}
+  @keyframes morph{
+    0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%}
+    25%{border-radius:63% 37% 38% 62% / 55% 61% 39% 45%}
+    50%{border-radius:35% 65% 52% 48% / 66% 35% 65% 34%}
+    75%{border-radius:58% 42% 30% 70% / 38% 57% 43% 62%}}
+  @keyframes spin{to{rotate:360deg}}
+  h1{font-family:'Syne';font-weight:800;font-size:clamp(2.4rem,11.5vw,9rem);line-height:.9;letter-spacing:-.04em;user-select:none}
+  h1 .wd{display:block;white-space:nowrap}
+  h1 .ch{display:inline-block;background:linear-gradient(120deg,#fff 20%,#c4b5fd 45%,#67e8f9 60%,#fff 80%);background-size:600% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:sh 8s linear infinite,bob 4s ease-in-out infinite;transform-origin:50% 90%}
+  h1 .ch.wob{animation:sh 8s linear infinite,jelly .9s ease}
+  @keyframes sh{to{background-position:-600% 0}}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  @keyframes jelly{
+    0%{transform:scale(1,1)}20%{transform:scale(1.25,.75)}35%{transform:scale(.8,1.2)}
+    50%{transform:scale(1.12,.9)}65%{transform:scale(.95,1.05)}80%{transform:scale(1.03,.98)}100%{transform:scale(1,1)}}
+  .hero p{max-width:560px;margin:26px auto 34px;color:#c8c8e0;font-size:1.1rem}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .cta a{padding:14px 26px;border-radius:99px;text-decoration:none;font-weight:600}
+  .cta a:hover{animation:jelly .75s}
+  .cta .main{background:#fff;color:var(--ink)}
 
-  /* sections */
-  section{padding:88px 0;border-bottom:1px solid var(--rule)}
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:40px;flex-wrap:wrap}
-  .sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.4vw,3.1rem);letter-spacing:-.03em}
-  .sec-head .num{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
-  .sec-head p{color:var(--ink-soft);max-width:44ch}
+  /* liquid wave divider */
+  .wave{display:block;width:100%;height:90px;margin-top:4vh}
 
-  /* now */
-  .now{display:grid;grid-template-columns:160px 1fr;gap:32px;padding:56px 0}
-  .now-label{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);padding-top:6px}
-  .now-list{list-style:none}
-  .now-list li{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.65rem);letter-spacing:-.015em;padding:14px 0;border-bottom:1px solid var(--rule);display:flex;gap:22px;align-items:baseline;transition:padding .3s,color .3s}
-  .now-list li:hover{padding-left:12px;color:var(--accent-2)}
-  .now-list li span{font-family:var(--mono);font-size:.75rem;color:var(--ink-soft)}
-  /* tiles */
-  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-  .tile{grid-column:span 2;border:1.5px solid var(--ink);background:var(--paper);padding:24px;position:relative;text-decoration:none;display:flex;flex-direction:column;min-height:250px;transition:transform .25s, box-shadow .25s;overflow:hidden}
-  .tile.wide{grid-column:span 3} .tile.full{grid-column:span 6;min-height:auto}
-  .tile:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
-  .tile .tag{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);display:flex;justify-content:space-between}
-  .tile .tag .st{padding:2px 7px;border:1px solid currentColor}
-  .st.live{color:var(--accent-2)} .st.demo{color:var(--accent)} .st.dev{color:#8a6d00}
-  .tile h3{font-family:var(--serif);font-weight:500;font-size:1.75rem;letter-spacing:-.025em;margin:22px 0 10px;line-height:1.05}
-  .tile p{color:var(--ink-soft);font-size:.95rem;flex:1}
-  .tile .go{font-family:var(--mono);font-size:.78rem;margin-top:18px;display:flex;justify-content:space-between;align-items:center}
-  .tile .go .arr{transition:transform .25s}
-  .tile:hover .go .arr{transform:translateX(6px) rotate(-45deg)}
-  .tile::before{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:var(--c,var(--accent));opacity:0;filter:blur(40px);transition:opacity .4s}
-  .tile:hover::before{opacity:.18}
-  .tile.cv{background:var(--ink);color:var(--paper)}
-  .tile.cv p,.tile.cv .tag{color:#bdb5a6}
-  .tile.cv:hover{box-shadow:6px 6px 0 var(--accent)}
-  .mini{display:flex;gap:20px;flex-wrap:wrap}
-  .mini li{list-style:none;font-family:var(--mono);font-size:.85rem}
-  .mini li::before{content:"→ ";color:var(--accent)}
+  /* bento */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:16px;padding:30px 0 90px}
+  .g{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px;padding:24px;text-decoration:none;position:relative;overflow:hidden;
+    transition:transform .2s ease-out,border-color .3s,border-radius .6s cubic-bezier(.3,1.6,.5,1);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+  a.g:hover{border-color:rgba(255,255,255,.4);border-radius:34px 20px 38px 18px}
+  .g > *{position:relative;z-index:2}
+  .g::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 60%);opacity:0;transition:opacity .3s;z-index:1}
+  .g:hover::before{opacity:1}
+  /* liquid fill that rises on hover */
+  .g .liq{position:absolute;left:-5%;right:-5%;bottom:0;height:100%;z-index:0;transform:translateY(100%);transition:transform .9s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+  a.g:hover .liq{transform:translateY(48%)}
+  .liq svg{position:absolute;left:0;top:-28px;width:200%;height:30px;animation:slosh 3.2s linear infinite}
+  .liq svg:nth-child(2){animation-duration:5s;animation-direction:reverse;opacity:.55;top:-22px}
+  .liq div{position:absolute;inset:0;background:var(--lc,rgba(124,58,237,.45))}
+  @keyframes slosh{to{transform:translateX(-50%)}}
+  .g.wob{animation:jelly .8s}
+  .g h3{font-family:'Syne';font-size:1.6rem;font-weight:700;margin-bottom:6px}
+  .g p{color:#d4d4ea;font-size:.92rem}
+  .g .t{position:absolute;top:20px;left:24px;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#a5b4fc}
+  .s2{grid-column:span 2} .r2{grid-row:span 2}
+  .g.cv{background:linear-gradient(135deg,rgba(124,58,237,.55),rgba(14,165,233,.4))}
+  .g.cv .blob{position:absolute;right:-40px;top:-40px;width:240px;height:240px;background:linear-gradient(135deg,#f0abfc,#67e8f9);opacity:.55;filter:blur(2px);
+    border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:morph 7s ease-in-out infinite,spin 16s linear infinite;z-index:1}
+  .g.cv h3{font-size:2.4rem}
 
-  /* about */
-  .about{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
-  .about .big{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2;letter-spacing:-.02em}
-  .about .big em{color:var(--accent-2)}
-  .about .col p{color:var(--ink-soft);margin-bottom:16px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-  .chips span{font-family:var(--mono);font-size:.75rem;border:1px solid var(--ink);padding:6px 10px;border-radius:99px}
-
-  /* contact */
-  .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
-  .contact .direct a{display:block;font-family:var(--serif);font-size:1.4rem;margin-bottom:8px;text-decoration:none;border-bottom:1px solid var(--rule);padding:12px 0;transition:padding .2s,color .2s}
-  .contact .direct a:hover{padding-left:10px;color:var(--accent)}
-  form{display:grid;gap:18px}
-  .field{position:relative}
-  .field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:22px 0 10px;font:inherit;font-size:1.05rem;color:var(--ink);outline:none;resize:vertical}
-  .field textarea{min-height:130px}
-  .field label{position:absolute;left:0;top:22px;font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);transition:all .2s;pointer-events:none}
-  .field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:0;font-size:.68rem;color:var(--accent)}
-  .field::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .35s}
-  .field:focus-within::after{width:100%}
+  form{display:grid;gap:12px;margin-top:34px}
+  input,textarea{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:13px 16px;color:#fff;font:inherit;outline:none;transition:border-radius .5s cubic-bezier(.3,1.6,.5,1),border-color .3s}
+  input:focus,textarea:focus{border-color:#a5b4fc;border-radius:22px 10px 24px 12px}
+  textarea{resize:vertical}
+  button{background:#fff;color:var(--ink);border:0;border-radius:99px;padding:14px;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{animation:jelly .75s}
   .hp{position:absolute;left:-9999px}
-  .status{font-family:var(--mono);font-size:.82rem;min-height:1.2em}
-  .status.ok{color:var(--accent-2)} .status.err{color:var(--accent)}
-
-  footer{padding:34px 0 48px;font-family:var(--mono);font-size:.75rem;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-  /* reveal */
-  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+  .status{font-size:.85rem;min-height:1.2em;color:#a5f3fc}
+  .rv{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .8s, transform .9s cubic-bezier(.3,1.4,.5,1)}
   .rv.in{opacity:1;transform:none}
-
-  @media (max-width:900px){
-    .hero,.about,.contact{grid-template-columns:1fr}
-    .now{grid-template-columns:1fr;gap:10px}
-    .tile,.tile.wide,.tile.full{grid-column:span 6}
-    nav a:not(:last-child){display:none}
-    .chart .hint{display:none}
-    .sec-head{flex-direction:column;align-items:flex-start;gap:8px}
-    .contact .direct a{font-size:1.1rem;overflow-wrap:anywhere}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before{animation:none!important;transition:none!important}
-    h1 .line > span{transform:none} .rv{opacity:1;transform:none}
-  }
+  footer{text-align:center;color:#8888a8;font-size:.8rem;padding:0 0 40px}
+  @media(max-width:860px){.bento{grid-template-columns:1fr 1fr}.s2{grid-column:span 2}}
+  @media(max-width:560px){.bento{grid-template-columns:1fr;grid-auto-rows:auto}.s2{grid-column:auto}.r2{grid-row:auto}.g{min-height:180px}.g.cv{min-height:260px}nav .pill:not(:last-child){display:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.goo{display:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="18" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/></filter>
+    <symbol id="wv" viewBox="0 0 800 30" preserveAspectRatio="none"><path d="M0 15 Q 50 0 100 15 T 200 15 T 300 15 T 400 15 T 500 15 T 600 15 T 700 15 T 800 15 V30 H0Z"/></symbol>
+  </defs>
+</svg>
+<div class="blobs"><i></i><i></i><i></i><i></i></div>
+<div class="goo" id="goo"><b class="cur" id="cur"></b></div>
+<div class="grain"></div>
 
-<header class="bar"><div class="wrap">
-  <a class="mark" href="#top">Malin Anderson<span>.</span></a>
-  <nav><a href="#work">Work</a><a href="#about">About</a><a href="https://malinanderson97.github.io/CV/">CV</a><a href="#contact">Contact</a></nav>
-</div></header>
-
-<div class="ticker" aria-hidden="true"><div class="track" id="track">
-  <span><b>ECONOMO</b> IS-LM · PC · UIP <span class="up">▲ live model</span></span>
-  <span><b>SUSSEX PPE</b> avg 72% <span class="up">▲ first class</span></span>
-  <span><b>BOUTIQUE</b> ~£700/mo <span class="up">▲ 2 staff</span></span>
-  <span><b>CHAT TOGETHER</b> group AI · b.o.b <span class="up">▲ demo</span></span>
-  <span><b>SOCIAL</b> 50k followers / 3 mo <span class="up">▲ peak</span></span>
-  <span><b>READY72</b> ready72.uk <span class="up">▲ live</span></span>
-  <span><b>S&amp;P TRADER</b> paper model <span class="dn">◆ in dev</span></span>
-  <span><b>SALSA</b> weekends <span class="up">▲ always</span></span>
-</div></div>
-
-<main class="wrap" id="top">
-
-  <div class="hero">
-    <div>
-      <div class="eyebrow"><i></i> Brighton, UK · PPE at Sussex</div>
-      <h1><span class="line"><span>Malin</span></span><span class="line"><span>Anderson<em>.</em></span></span></h1>
-      <p class="lede">I study how economies move, then build the tools that show it. Monetary policy, econometrics, and a few small businesses on the side.</p>
-      <div class="cta">
-        <a class="btn solid" href="https://malinanderson97.github.io/CV/">View my CV ↗</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-    </div>
-    <div class="chart rv" id="chartBox">
-      <span class="cap">IS–LM · interest rate vs output</span>
-      <span class="hint">move / drag to shift policy</span>
-      <canvas id="islm" aria-label="Interactive IS-LM diagram"></canvas>
-      <span class="read" id="readout">Y* 0.00 · i* 0.00</span>
-    </div>
-  </div>
-
-  <section class="rv now" aria-label="Right now">
-    <div class="now-label">Right now</div>
-    <ul class="now-list">
-      <li><span>01</span>Talking to Pearson about licensing Economo</li>
-      <li><span>02</span>Final year of PPE at Sussex, on track for a first</li>
-      <li><span>03</span>Building an S&amp;P 500 paper trading model</li>
-      <li><span>04</span>Open to finance and economics internships</li>
-    </ul>
+<div class="wrap">
+  <header><span class="logo">MA</span><nav><a class="pill" href="#work">Projects</a><a class="pill" href="https://malinanderson97.github.io/CV/">CV</a><a class="pill" href="#contact">Contact</a></nav></header>
+  <section class="hero">
+    <div class="orb"></div>
+    <small class="pill">PPE · University of Sussex · Brighton</small>
+    <h1 id="name"><span class="wd">Malin</span><span class="wd">Anderson</span></h1>
+    <p>Economics student who builds things: macro simulators, AI apps and small businesses.</p>
+    <div class="cta"><a class="main" href="https://malinanderson97.github.io/CV/">View CV</a><a class="pill" href="#work">See projects</a></div>
+    <svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="none" stroke="rgba(196,181,253,.5)" stroke-width="2">
+        <animate attributeName="d" dur="7s" repeatCount="indefinite" values="
+          M0 45 C 200 10, 400 80, 600 45 S 1000 10, 1200 45;
+          M0 45 C 200 80, 400 10, 600 45 S 1000 80, 1200 45;
+          M0 45 C 200 10, 400 80, 600 45 S 1000 10, 1200 45"/></path>
+      <path fill="none" stroke="rgba(103,232,249,.4)" stroke-width="1.5">
+        <animate attributeName="d" dur="9s" repeatCount="indefinite" values="
+          M0 50 C 300 80, 500 15, 700 50 S 1000 80, 1200 40;
+          M0 40 C 300 15, 500 80, 700 40 S 1000 15, 1200 50;
+          M0 50 C 300 80, 500 15, 700 50 S 1000 80, 1200 40"/></path>
+    </svg>
   </section>
 
-  <section id="work">
-    <div class="sec-head rv"><span class="num">01 / Work</span><h2>The dashboard</h2><p>Everything I'm building, in one place. Live projects link out; the rest I'm happy to demo.</p></div>
-    <div class="grid">
-      <a class="tile cv wide rv" href="https://malinanderson97.github.io/CV/" style="--c:#e4572e">
-        <div class="tag"><span>Curriculum vitae</span><span class="st live" style="color:#7fd8a8">Live</span></div>
-        <h3>My CV</h3>
-        <p>Education, experience and projects in full, with a downloadable PDF.</p>
-        <div class="go"><span>Open CV site</span><span class="arr">→</span></div>
-      </a>
-      <a class="tile wide rv" href="#contact" data-subject="Economo demo request" style="--c:#2a6f6b">
-        <div class="tag"><span>EdTech · Macroeconomics</span><span class="st demo">Demo on request</span></div>
-        <h3>Economo</h3>
-        <p>A textbook-faithful macro simulation engine. Blanchard's IS-LM, Phillips Curve and UIP models as an interactive app with time dynamics and live equations. Now in talks with Pearson.</p>
-        <div class="go"><span>Request a demo</span><span class="arr">→</span></div>
-      </a>
-      <a class="tile rv" href="#contact" data-subject="Chat Together demo request" style="--c:#c9a227">
-        <div class="tag"><span>AI · Social</span><span class="st demo">Demo on request</span></div>
-        <h3>Chat Together</h3>
-        <p>Group AI chat that breaks the echo chamber. b.o.b, a friendly agent, mediates conversations between partners, teams and friends.</p>
-        <div class="go"><span>Request a demo</span><span class="arr">→</span></div>
-      </a>
-      <a class="tile rv" href="https://www.vestiairecollective.com/profile/29441705/" target="_blank" rel="noopener" style="--c:#e4572e">
-        <div class="tag"><span>Business · Resale</span><span class="st live">Live</span></div>
-        <h3>Put It on Boutique</h3>
-        <p>Second-hand fashion resale, now with two employees. 5% of profits go to Marie Curie.</p>
-        <div class="go"><span>Visit the shop</span><span class="arr">→</span></div>
-      </a>
-      <a class="tile rv" href="https://ready72.uk" target="_blank" rel="noopener" style="--c:#2a6f6b">
-        <div class="tag"><span>E-commerce</span><span class="st live">Live</span></div>
-        <h3>Ready72</h3>
-        <p>Buy every emergency supply the UK government recommends, in one go.</p>
-        <div class="go"><span>ready72.uk</span><span class="arr">→</span></div>
-      </a>
-      <a class="tile rv" href="https://tracers-two.vercel.app" target="_blank" rel="noopener" style="--c:#c9a227">
-        <div class="tag"><span>Game · Mobile</span><span class="st live">Live</span></div>
-        <h3>Tracers</h3>
-        <p>A small mobile finger-racing game. Best played on your phone.</p>
-        <div class="go"><span>Play it</span><span class="arr">→</span></div>
-      </a>
-      <a class="tile rv" href="#contact" data-subject="Trading model demo request" style="--c:#e4572e">
-        <div class="tag"><span>Finance · Quant</span><span class="st dev">In development</span></div>
-        <h3>S&amp;P 500 paper trader</h3>
-        <p>A paper trading model built on S&amp;P 500 historical data.</p>
-        <div class="go"><span>Request a demo</span><span class="arr">→</span></div>
-      </a>
-      <div class="tile rv" style="--c:#2a6f6b">
-        <div class="tag"><span>Data · Statistics</span><span class="st dev">In development</span></div>
-        <h3>Analytics funnel</h3>
-        <p>Suggests and designs a bespoke statistical analysis framework, choosing the right instruments for a wide range of briefs.</p>
-      </div>
-      <div class="tile full rv" style="--c:#c9a227">
-        <div class="tag"><span>Research · Teaching</span><span class="st dev">Ongoing</span></div>
-        <h3>AI for teachers</h3>
-        <p>Working with a Sussex professor on a workflow that helps teachers create learning resources with AI, built on what Economo taught me.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="about">
-      <div class="rv"><div class="sec-head" style="margin-bottom:20px"><span class="num">02 / About</span></div>
-        <p class="big">Third-year PPE at Sussex, specialising in <em>monetary policy</em>, <em>financial econometrics</em> and ethics.</p></div>
-      <div class="col rv">
-        <p>Alongside my degree I co-founded the PPE society, built several small digital businesses, and spend my weekends salsa dancing.</p>
-        <p>Before university I was a marketing manager for music festivals, apps and web3 products, running interactive social campaigns that reached over 50k followers in three months.</p>
-        <div class="chips"><span>Monetary theory</span><span>Econometrics</span><span>Macro modelling</span><span>Product building</span><span>Growth marketing</span><span>Entrepreneurship</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="sec-head rv"><span class="num">03 / Contact</span><h2>Let's talk</h2><p>Internships, demos, collaborations, or just a hello.</p></div>
-    <div class="contact">
-      <div class="direct rv">
-        <a href="mailto:malinanderson97@gmail.com">malinanderson97@gmail.com ↗</a>
-        <a href="https://malinanderson97.github.io/CV/">Full CV ↗</a>
-        <p style="font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);margin-top:18px">Based in Brighton, England</p>
-      </div>
-      <form id="form" class="rv" action="https://formsubmit.co/malinanderson97@gmail.com" method="POST">
+  <section class="bento" id="work">
+    <a class="g s2 r2 cv rv" href="https://malinanderson97.github.io/CV/" style="--lc:rgba(240,171,252,.35)"><span class="blob"></span><span class="t">Curriculum vitae</span><h3>My CV →</h3><p>Education, experience and every project in full.</p></a>
+    <a class="g s2 rv" href="#contact" data-subject="Economo" style="--lc:rgba(14,165,233,.45)"><span class="t">Demo on request</span><h3>Economo</h3><p>Interactive IS-LM, PC and UIP models. In talks with Pearson.</p></a>
+    <a class="g rv" href="#contact" data-subject="Chat Together" style="--lc:rgba(167,139,250,.5)"><span class="t">Demo on request</span><h3>Chat Together</h3><p>Group AI, mediated by b.o.b.</p></a>
+    <a class="g rv" href="https://www.vestiairecollective.com/profile/29441705/" target="_blank" rel="noopener" style="--lc:rgba(244,63,94,.45)"><span class="t">Live</span><h3>Boutique</h3><p>Resale fashion, 2 staff.</p></a>
+    <a class="g rv" href="https://ready72.uk" target="_blank" rel="noopener" style="--lc:rgba(34,211,238,.45)"><span class="t">Live</span><h3>Ready72</h3><p>Emergency kits, UK.</p></a>
+    <a class="g rv" href="https://tracers-two.vercel.app" target="_blank" rel="noopener" style="--lc:rgba(250,204,21,.4)"><span class="t">Live</span><h3>Tracers</h3><p>Finger-racing game.</p></a>
+    <a class="g s2 rv" href="#contact" data-subject="the S&amp;P 500 paper trader" style="--lc:rgba(124,58,237,.5)"><span class="t">In development</span><h3>S&amp;P 500 paper trader</h3><p>Trading model on historical index data.</p></a>
+    <div class="g s2 r2 rv" id="contact"><span class="t">Contact</span>
+      <form id="form" action="https://formsubmit.co/malinanderson97@gmail.com" method="POST">
         <input type="hidden" name="_subject" id="subj" value="New message from your website">
-        <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
-        <div class="field"><input id="n" name="name" placeholder=" " required><label for="n">Your name</label></div>
-        <div class="field"><input id="e" name="email" type="email" placeholder=" " required><label for="e">Email</label></div>
-        <div class="field"><textarea id="m" name="message" placeholder=" " required></textarea><label for="m">Message</label></div>
-        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-          <button class="btn solid" type="submit">Send message →</button>
-          <span class="status" id="status" role="status"></span>
-        </div>
-      </form>
-    </div>
+        <input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required>
+        <textarea name="message" id="msg" rows="3" placeholder="Message" required></textarea><button>Send message</button>
+        <span class="status" id="status" role="status"></span>
+      </form></div>
+    <div class="g s2 rv"><span class="t">About</span><h3>PPE, third year</h3><p>Monetary policy, financial econometrics, ethics. Co-founded the PPE society. Salsa on weekends.</p></div>
   </section>
-
-  <footer><span>© <span id="yr"></span> Malin Anderson</span><span>Made in Brighton · equilibrium not guaranteed</span></footer>
-</main>
+  <footer>© <span id="yr"></span> Malin Anderson · Brighton</footer>
+</div>
 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // duplicate ticker for seamless loop
-  const tr = document.getElementById('track'); tr.innerHTML += tr.innerHTML;
+  // split name into wobbly letters
+  document.querySelectorAll('#name .wd').forEach((w, wi) => {
+    w.innerHTML = [...w.textContent].map((c, i) => `<span class="ch" style="animation-delay:0s,${(wi * 5 + i) * -.18}s">${c}</span>`).join('');
+  });
+  const wob = el => { el.classList.remove('wob'); void el.offsetWidth; el.classList.add('wob'); };
+  document.querySelectorAll('#name .ch').forEach(ch => {
+    ch.addEventListener('pointerenter', () => wob(ch));
+    ch.addEventListener('animationend', e => { if (e.animationName === 'jelly') ch.classList.remove('wob'); });
+  });
+  // wobble the whole name once on load
+  if (!reduce) document.querySelectorAll('#name .ch').forEach((ch, i) => setTimeout(() => wob(ch), 400 + i * 70));
 
-  // reveal
-  const io = new IntersectionObserver(es => es.forEach(en => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add('in');
-    io.unobserve(en.target);
-  }), { threshold: .15 });
-  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+  // tiles: liquid fill, glare, tilt, jelly on enter
+  const waveSvg = '<svg viewBox="0 0 800 30" preserveAspectRatio="none"><use href="#wv" style="fill:var(--lc,rgba(124,58,237,.45))"/></svg>';
+  document.querySelectorAll('a.g').forEach(g => {
+    const l = document.createElement('span'); l.className = 'liq'; l.innerHTML = waveSvg + waveSvg + '<div></div>'; g.prepend(l);
+    g.addEventListener('pointerenter', () => { if (!reduce) wob(g); });
+    g.addEventListener('animationend', e => { if (e.animationName === 'jelly') g.classList.remove('wob'); });
+  });
+  document.querySelectorAll('.g').forEach(g => {
+    g.addEventListener('pointermove', e => { const r = g.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      g.style.setProperty('--mx', x * 100 + '%'); g.style.setProperty('--my', y * 100 + '%');
+      if (!g.querySelector('form') && !g.classList.contains('wob')) g.style.transform = `perspective(800px) rotateX(${(.5 - y) * 8}deg) rotateY(${(x - .5) * 8}deg)`; });
+    g.addEventListener('pointerleave', () => g.style.transform = '');
+  });
 
-  // demo tiles prefill the subject
+  // scroll reveal with springy overshoot
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+  // clear delay after reveal so hovers stay snappy
+  document.querySelectorAll('.rv').forEach(el => el.addEventListener('transitionend', () => el.style.transitionDelay = '0ms', { once: true }));
+
+  // gooey lava lamp + cursor blob
+  if (!reduce) {
+    const goo = document.getElementById('goo'), cur = document.getElementById('cur');
+    const N = innerWidth < 600 ? 6 : 10, bl = [];
+    for (let i = 0; i < N; i++) {
+      const b = document.createElement('b'), s = 60 + Math.random() * 130;
+      b.style.width = b.style.height = s + 'px'; goo.appendChild(b);
+      bl.push({ el: b, s, x: Math.random(), y: Math.random(), ax: .12 + Math.random() * .3, ay: .1 + Math.random() * .3, fx: .00004 + Math.random() * .00008, fy: .00004 + Math.random() * .00008, p: Math.random() * 6.3 });
+    }
+    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, vx = 0, vy = 0;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    const loop = t => {
+      const W = innerWidth, H = innerHeight;
+      bl.forEach(o => {
+        const x = (o.x + Math.sin(t * o.fx * 6.28 + o.p) * o.ax) * W, y = (o.y + Math.cos(t * o.fy * 6.28 + o.p) * o.ay) * H;
+        o.el.style.transform = `translate(${x - o.s / 2}px,${y - o.s / 2}px)`;
+      });
+      // springy follow, stretched along velocity: feels like a drop of liquid
+      vx += (mx - cx) * .08; vy += (my - cy) * .08; vx *= .78; vy *= .78; cx += vx; cy += vy;
+      const sp = Math.min(Math.hypot(vx, vy) / 40, .6), ang = Math.atan2(vy, vx);
+      cur.style.transform = `translate(${cx - 60}px,${cy - 60}px) rotate(${ang}rad) scale(${1 + sp},${1 - sp * .6})`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  // demo tiles prefill message
   document.querySelectorAll('[data-subject]').forEach(a => a.addEventListener('click', () => {
-    document.getElementById('subj').value = a.dataset.subject;
-    const m = document.getElementById('m');
-    if (!m.value) m.value = "Hi Malin, I'd love to see a demo of " + a.dataset.subject.replace(' demo request', '') + '.';
+    document.getElementById('subj').value = 'Demo request: ' + a.dataset.subject;
+    const m = document.getElementById('msg'); if (!m.value) m.value = "Hi Malin, I'd love to see a demo of " + a.dataset.subject + '.';
   }));
 
-  // IS-LM interactive chart
-  const cv = document.getElementById('islm'), box = document.getElementById('chartBox'), ro = document.getElementById('readout');
-  const ctx = cv.getContext('2d');
-  let W, H, dpr;
-  const size = () => { dpr = devicePixelRatio || 1; W = box.clientWidth; H = box.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  addEventListener('resize', size); size();
-
-  // state: shifts of IS (fiscal) and LM (monetary), eased towards targets
-  let isS = 0, lmS = 0, tIs = 0, tLm = 0, hover = false;
-  const pad = 46;
-  const X = y => pad + y * (W - pad * 1.6), Y = i => H - pad - i * (H - pad * 1.9);
-  // IS: i = a - b*y + s ; LM: i = c + d*y - s
-  const IS = (y, s) => 0.92 - 0.85 * y + s, LM = (y, s) => 0.08 + 0.85 * y - s;
-
-  box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect();
-    hover = true; tIs = ((e.clientX - r.left) / r.width - .5) * .5; tLm = ((e.clientY - r.top) / r.height - .5) * .5; });
-  box.addEventListener('pointerleave', () => hover = false);
-
-  const line = (f, s, col, w, dash) => { ctx.beginPath(); ctx.setLineDash(dash || []); ctx.strokeStyle = col; ctx.lineWidth = w;
-    for (let y = 0; y <= 1.001; y += .02) { const px = X(y), py = Y(f(y, s)); y ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-    ctx.stroke(); ctx.setLineDash([]); };
-
-  const trail = [];
-  const draw = t => {
-    if (!hover && !reduce) { tIs = Math.sin(t / 2600) * .14; tLm = Math.cos(t / 3700) * .12; }
-    isS += (tIs - isS) * .06; lmS += (tLm - lmS) * .06;
-    ctx.clearRect(0, 0, W, H);
-    // grid
-    ctx.strokeStyle = 'rgba(22,19,15,.08)'; ctx.lineWidth = 1;
-    for (let k = 0; k <= 10; k++) { ctx.beginPath(); ctx.moveTo(X(k / 10), Y(0)); ctx.lineTo(X(k / 10), Y(1)); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(X(0), Y(k / 10)); ctx.lineTo(X(1), Y(k / 10)); ctx.stroke(); }
-    // axes
-    ctx.strokeStyle = '#16130f'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(X(0), Y(1.02)); ctx.lineTo(X(0), Y(0)); ctx.lineTo(X(1.02), Y(0)); ctx.stroke();
-    ctx.fillStyle = '#5b544a'; ctx.font = '11px JetBrains Mono, monospace';
-    ctx.fillText('i', X(0) - 16, Y(1) + 4); ctx.fillText('Y', X(1) - 4, Y(0) + 22);
-    // ghost originals
-    line(IS, 0, 'rgba(42,111,107,.25)', 1.2, [4, 5]); line(LM, 0, 'rgba(228,87,46,.25)', 1.2, [4, 5]);
-    line(IS, isS, '#2a6f6b', 2.6); line(LM, lmS, '#e4572e', 2.6);
-    // equilibrium
-    const ys = (0.84 + isS + lmS) / 1.7, is = IS(ys, isS);
-    trail.push([ys, is]); if (trail.length > 70) trail.shift();
-    trail.forEach((p, k) => { ctx.fillStyle = `rgba(201,162,39,${k / trail.length * .5})`; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 2, 0, 7); ctx.fill(); });
-    ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(22,19,15,.45)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(X(0), Y(is)); ctx.lineTo(X(ys), Y(is)); ctx.lineTo(X(ys), Y(0)); ctx.stroke(); ctx.setLineDash([]);
-    const pr = 6 + Math.sin(t / 300) * 1.5;
-    ctx.fillStyle = '#16130f'; ctx.beginPath(); ctx.arc(X(ys), Y(is), pr, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(ys), Y(is), pr + 5, 0, 7); ctx.stroke();
-    // labels
-    ctx.font = '600 12px JetBrains Mono, monospace';
-    ctx.fillStyle = '#2a6f6b'; ctx.fillText('IS', X(.9) + 6, Y(IS(.9, isS)));
-    ctx.fillStyle = '#e4572e'; ctx.fillText('LM', X(.9) + 6, Y(LM(.9, lmS)));
-    ro.textContent = `Y* ${(ys * 100).toFixed(1)} · i* ${(is * 10).toFixed(2)}%`;
-    if (!reduce) requestAnimationFrame(draw);
-  };
-  requestAnimationFrame(draw);
-  if (reduce) box.addEventListener('pointermove', () => requestAnimationFrame(draw));
-
-  // contact form (AJAX via FormSubmit, falls back to normal POST)
+  // contact form via FormSubmit AJAX
   const f = document.getElementById('form'), st = document.getElementById('status');
   f.addEventListener('submit', async e => {
-    e.preventDefault(); st.className = 'status'; st.textContent = 'Sending…';
+    e.preventDefault(); st.textContent = 'Sending…';
     try {
       const r = await fetch('https://formsubmit.co/ajax/malinanderson97@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
-      const j = await r.json();
-      if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'failed');
-      st.className = 'status ok'; st.textContent = 'Thanks! Your message is on its way.'; f.reset();
-    } catch (err) {
-      st.className = 'status err'; st.innerHTML = 'Could not send. Please email <a href="mailto:malinanderson97@gmail.com">malinanderson97@gmail.com</a>.';
-    }
+      const j = await r.json(); if (!r.ok || String(j.success) === 'false') throw 0;
+      st.textContent = 'Thanks! Your message is on its way.'; f.reset();
+    } catch { st.innerHTML = 'Could not send. Email <a href="mailto:malinanderson97@gmail.com">malinanderson97@gmail.com</a>.'; }
   });
 })();
 </script>
