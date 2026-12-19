@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malin Anderson · Halo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#060606;--txt:#f2f0eb;--mut:#86827a;--line:rgba(255,255,255,.09)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:clip;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  header{display:flex;justify-content:space-between;align-items:center;height:76px;font-size:.9rem}
+  header nav{display:flex;gap:30px;color:var(--mut)} header nav a:hover{color:var(--txt)}
+  .hero{position:relative;min-height:calc(100vh - 76px);display:grid;place-items:center;text-align:center}
+  /* the halo: a slow rotating ring of aurora light */
+  .halo{position:absolute;width:min(620px,88vw);aspect-ratio:1;border-radius:50%;z-index:-1;
+    background:conic-gradient(from var(--r,0deg),#0ea5e9,#34d399,#fbbf24,#f472b6,#818cf8,#0ea5e9);
+    -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%,#000 61%,transparent 70%);mask:radial-gradient(circle,transparent 58%,#000 60%,#000 61%,transparent 70%);
+    filter:blur(14px);opacity:.9;animation:rot 16s linear infinite}
+  .halo.soft{filter:blur(70px);opacity:.35;-webkit-mask:none;mask:none;width:min(520px,80vw);animation-duration:24s}
+  @property --r{syntax:'<angle>';inherits:false;initial-value:0deg}
+  @keyframes rot{to{--r:360deg}}
+  .eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+  h1{font-family:'Instrument Serif';font-weight:400;font-size:clamp(3.6rem,11vw,9.5rem);line-height:.88;letter-spacing:-.02em}
+  h1 i{font-style:italic;color:#e9e4d8}
+  .hero p{color:var(--mut);max-width:440px;margin:24px auto 30px;line-height:1.6}
+  .cta{display:flex;gap:14px;justify-content:center}
+  .mag{display:inline-block;padding:14px 26px;border-radius:99px;border:1px solid var(--line);font-size:.92rem;transition:background .3s,color .3s,border-color .3s;will-change:transform}
+  .mag.pri{background:var(--txt);color:#000;border-color:var(--txt)}
+  .mag:hover{border-color:rgba(255,255,255,.35)}
+  .scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(var(--txt),transparent);animation:sc 2.4s ease-in-out infinite;transform-origin:top}
+  @keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  .lbl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;margin-bottom:30px}
+  /* project index: hover a row, a glowing preview follows the cursor */
+  .row{display:grid;grid-template-columns:60px 1fr auto;gap:20px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .45s cubic-bezier(.16,1,.3,1),color .3s}
+  .row .n{font-size:.78rem;color:var(--mut)}
+  .row h3{font-family:'Instrument Serif';font-weight:400;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1}
+  .row .m{font-size:.82rem;color:var(--mut);text-align:right}
+  .rows:hover .row{color:#5c5953} .rows .row:hover{color:var(--txt);padding-left:18px}
+  .rows .row:hover h3{font-style:italic}
+  .peek{position:fixed;left:0;top:0;width:300px;height:200px;border-radius:18px;pointer-events:none;z-index:5;opacity:0;transform:translate(-50%,-50%) scale(.85);
+    transition:opacity .3s,transform .35s cubic-bezier(.16,1,.3,1);padding:20px;display:flex;flex-direction:column;justify-content:flex-end;
+    background:var(--pg);box-shadow:0 30px 80px -20px var(--pc);border:1px solid rgba(255,255,255,.18);font-size:.9rem;color:#fff}
+  .peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .peek b{font-weight:500;display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .about .big{font-family:'Instrument Serif';font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.15}
+  .about .big i{color:#a7f3d0}
+  .about p{color:var(--mut);line-height:1.7;margin-bottom:14px}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px}
+  input,textarea{background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 0;color:var(--txt);font:inherit;font-size:1.1rem;outline:none;transition:border-color .3s}
+  input:focus,textarea:focus{border-color:var(--txt)}
+  textarea{grid-column:1/-1;resize:vertical}
+  form .mag{grid-column:1/-1;justify-self:start;cursor:pointer;font:inherit;background:var(--txt);color:#000}
+  footer{display:flex;justify-content:space-between;color:var(--mut);font-size:.8rem;padding:30px 0 40px;border-top:1px solid var(--line)}
+  .rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s cubic-bezier(.16,1,.3,1)}
+  .rv.on{opacity:1;transform:none}
+  @media(max-width:760px){.about,form{grid-template-columns:1fr}.row{grid-template-columns:36px 1fr}.row .m{display:none}header nav a:not(:last-child){display:none}.peek{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span>Malin Anderson</span><nav><a href="#work">Work</a><a href="#about">About</a><a href="https://malinanderson97.github.io/CV/">CV</a><a href="#contact">Contact</a></nav></header>
+  <div class="hero">
+    <div class="halo soft"></div><div class="halo"></div>
+    <div>
+      <div class="eyebrow">PPE · Sussex · Brighton</div>
+      <h1>Malin<br><i>Anderson</i></h1>
+      <p>Economics student who builds things: macro simulators, AI apps and small businesses.</p>
+      <div class="cta"><a class="mag pri" href="https://malinanderson97.github.io/CV/">View CV</a><a class="mag" href="#contact">Contact</a></div>
+    </div>
+    <span class="scroll"></span>
+  </div>
+</div>
+<div class="wrap">
+  <section id="work">
+    <div class="lbl"><span>Selected work</span><span>07 projects</span></div>
+    <div class="rows">
+      <a class="row rv" href="https://malinanderson97.github.io/CV/" data-t="Curriculum vitae" data-d="Education, experience and every project." data-g="linear-gradient(135deg,#0ea5e9,#34d399)"><span class="n">00</span><h3>My CV</h3><span class="m">Open ↗</span></a>
+      <a class="row rv" href="#contact" data-t="Demo on request" data-d="IS-LM, PC and UIP as a live macro engine. In talks with Pearson." data-g="linear-gradient(135deg,#1d4ed8,#22d3ee)"><span class="n">01</span><h3>Economo</h3><span class="m">EdTech · Demo</span></a>
+      <a class="row rv" href="#contact" data-t="Demo on request" data-d="Group AI chat, mediated by b.o.b." data-g="linear-gradient(135deg,#818cf8,#f472b6)"><span class="n">02</span><h3>Chat Together</h3><span class="m">AI · Demo</span></a>
+      <a class="row rv" href="https://www.vestiairecollective.com/profile/29441705/" target="_blank" rel="noopener" data-t="Live" data-d="Second-hand fashion, two staff, 5% to Marie Curie." data-g="linear-gradient(135deg,#f472b6,#fbbf24)"><span class="n">03</span><h3>Put It on Boutique</h3><span class="m">Business · Live</span></a>
+      <a class="row rv" href="https://ready72.uk" target="_blank" rel="noopener" data-t="Live" data-d="Every UK-recommended emergency supply in one basket." data-g="linear-gradient(135deg,#34d399,#0ea5e9)"><span class="n">04</span><h3>Ready72</h3><span class="m">E-commerce · Live</span></a>
+      <a class="row rv" href="https://tracers-two.vercel.app" target="_blank" rel="noopener" data-t="Live" data-d="A mobile finger-racing game." data-g="linear-gradient(135deg,#fbbf24,#f97316)"><span class="n">05</span><h3>Tracers</h3><span class="m">Game · Live</span></a>
+      <a class="row rv" href="#contact" data-t="In development" data-d="Paper trading model on S&P 500 history." data-g="linear-gradient(135deg,#334155,#818cf8)"><span class="n">06</span><h3>S&amp;P 500 paper trader</h3><span class="m">Quant · In dev</span></a>
+    </div>
+  </section>
+  <section id="about" class="about">
+    <p class="big rv">Third-year PPE at Sussex, specialising in <i>monetary policy</i> and financial econometrics.</p>
+    <div class="rv"><p>I co-founded the PPE society, built a macroeconomics engine that Pearson is looking at, and run a resale business with two employees.</p><p>Before university I ran marketing for music festivals, apps and web3 products. On weekends, I dance salsa.</p></div>
+  </section>
+  <section id="contact">
+    <div class="lbl"><span>Contact</span><span>malinanderson97@gmail.com</span></div>
+    <form class="rv" action="https://formsubmit.co/malinanderson97@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from your website">
+      <input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email" required>
+      <textarea name="message" rows="4" placeholder="Message" required></textarea>
+      <button class="mag">Send message</button>
+    </form>
+  </section>
+  <footer><span>© Malin Anderson</span><span>Brighton, UK</span></footer>
+</div>
+<div class="peek" id="peek"><b id="pt"></b><span id="pd"></span></div>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// floating preview card that trails the cursor over the project list
+const pk=document.getElementById('peek');let px=0,py=0,tx=0,ty=0,on=false;
+document.querySelectorAll('.row').forEach(r=>{
+  r.addEventListener('pointerenter',()=>{pt.textContent=r.dataset.t;pd.textContent=r.dataset.d;pk.style.setProperty('--pg',r.dataset.g);pk.style.setProperty('--pc',r.dataset.g.match(/#\w+/)[0]+'88');pk.classList.add('on');on=true});
+  r.addEventListener('pointerleave',()=>{pk.classList.remove('on');on=false});
+});
+addEventListener('pointermove',e=>{tx=e.clientX+190;ty=e.clientY;if(!on){px=tx;py=ty}},{passive:true});
+(function f(){px+=(tx-px)*.14;py+=(ty-py)*.14;pk.style.left=px+'px';pk.style.top=py+'px';requestAnimationFrame(f)})();
+// magnetic buttons
+if(!reduce)document.querySelectorAll('.mag').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener('pointerleave',()=>{b.style.transition='transform .5s cubic-bezier(.16,1,.3,1)';b.style.transform='';setTimeout(()=>b.style.transition='',500)});
+});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+</script>
+</body>
+</html>
