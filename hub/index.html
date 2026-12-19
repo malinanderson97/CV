@@ -73,16 +73,13 @@
   .sec-head .num{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
   .sec-head p{color:var(--ink-soft);max-width:44ch}
 
-  /* stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink)}
-  .stat{padding:26px 22px;border-right:1px solid var(--rule);position:relative;overflow:hidden}
-  .stat:last-child{border-right:0}
-  .stat .v{font-family:var(--serif);font-size:2.8rem;font-weight:500;letter-spacing:-.03em;line-height:1}
-  .stat .l{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin-top:10px}
-  .stat svg{position:absolute;right:12px;top:14px;width:64px;height:24px}
-  .stat svg path{fill:none;stroke:var(--accent-2);stroke-width:1.6;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.6s ease}
-  .stat.in svg path{stroke-dashoffset:0}
-
+  /* now */
+  .now{display:grid;grid-template-columns:160px 1fr;gap:32px;padding:56px 0}
+  .now-label{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);padding-top:6px}
+  .now-list{list-style:none}
+  .now-list li{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.65rem);letter-spacing:-.015em;padding:14px 0;border-bottom:1px solid var(--rule);display:flex;gap:22px;align-items:baseline;transition:padding .3s,color .3s}
+  .now-list li:hover{padding-left:12px;color:var(--accent-2)}
+  .now-list li span{font-family:var(--mono);font-size:.75rem;color:var(--ink-soft)}
   /* tiles */
   .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
   .tile{grid-column:span 2;border:1.5px solid var(--ink);background:var(--paper);padding:24px;position:relative;text-decoration:none;display:flex;flex-direction:column;min-height:250px;transition:transform .25s, box-shadow .25s;overflow:hidden}
@@ -137,7 +134,7 @@
 
   @media (max-width:900px){
     .hero,.about,.contact{grid-template-columns:1fr}
-    .stats{grid-template-columns:repeat(2,1fr)} .stat:nth-child(2){border-right:0} .stat:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+    .now{grid-template-columns:1fr;gap:10px}
     .tile,.tile.wide,.tile.full{grid-column:span 6}
     nav a:not(:last-child){display:none}
     .chart .hint{display:none}
@@ -188,13 +185,14 @@
     </div>
   </div>
 
-  <section class="rv" aria-label="Key numbers">
-    <div class="stats" id="stats">
-      <div class="stat"><svg viewBox="0 0 64 24"><path d="M0 20 L12 16 L22 18 L34 9 L46 11 L64 3"/></svg><div class="v" data-to="72" data-suf="%">0</div><div class="l">University average</div></div>
-      <div class="stat"><svg viewBox="0 0 64 24"><path d="M0 22 L14 18 L26 19 L38 12 L50 8 L64 5"/></svg><div class="v" data-to="700" data-pre="£">0</div><div class="l">Boutique net / month</div></div>
-      <div class="stat"><svg viewBox="0 0 64 24"><path d="M0 23 L16 21 L30 15 L42 10 L52 6 L64 1"/></svg><div class="v" data-to="50" data-suf="k">0</div><div class="l">Followers in 3 months</div></div>
-      <div class="stat"><svg viewBox="0 0 64 24"><path d="M0 18 L10 14 L22 16 L32 8 L46 10 L64 4"/></svg><div class="v" data-to="6" data-suf="+">0</div><div class="l">Months building Economo</div></div>
-    </div>
+  <section class="rv now" aria-label="Right now">
+    <div class="now-label">Right now</div>
+    <ul class="now-list">
+      <li><span>01</span>Talking to Pearson about licensing Economo</li>
+      <li><span>02</span>Final year of PPE at Sussex, on track for a first</li>
+      <li><span>03</span>Building an S&amp;P 500 paper trading model</li>
+      <li><span>04</span>Open to finance and economics internships</li>
+    </ul>
   </section>
 
   <section id="work">
@@ -301,19 +299,10 @@
   // duplicate ticker for seamless loop
   const tr = document.getElementById('track'); tr.innerHTML += tr.innerHTML;
 
-  // reveal + count-up
-  const count = el => {
-    const to = +el.dataset.to, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
-    if (reduce) { el.textContent = pre + to + suf; return; }
-    const t0 = performance.now(), d = 1400;
-    const step = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + Math.round(to * e) + suf; if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  };
+  // reveal
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     en.target.classList.add('in');
-    en.target.querySelectorAll?.('.stat').forEach((s, i) => setTimeout(() => { s.classList.add('in'); count(s.querySelector('.v')); }, i * 120));
     io.unobserve(en.target);
   }), { threshold: .15 });
   document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
