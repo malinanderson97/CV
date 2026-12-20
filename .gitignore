@@ -18,6 +18,3 @@ service-account*.json
 *.mkv
 *.avi
 .claude/settings.local.json
-
-# hub site recordings
-!hub/media/*.mp4
