@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malin Anderson · Edge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#050608;--line:rgba(255,255,255,.08);--txt:#ededef;--mut:#8a8f98;--a1:#2dd4bf;--a2:#f5a524}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:clip}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'Geist Mono',monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  /* single aurora light from the top, slow and quiet */
+  .light{position:absolute;left:0;top:-30vh;width:100%;height:80vh;pointer-events:none;z-index:0;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(45,212,191,.28),transparent 70%),radial-gradient(30% 40% at 70% 60%,rgba(245,165,36,.18),transparent 70%);
+    filter:blur(40px);animation:drift 14s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translateX(4%) scale(1.08)}}
+  .dots{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  header{display:flex;justify-content:space-between;align-items:center;height:68px;border-bottom:1px solid var(--line)}
+  header nav{display:flex;gap:28px;font-size:.9rem;color:var(--mut)} header nav a:hover{color:var(--txt)}
+  .logo{font-weight:600;letter-spacing:-.02em}
+  .hero{padding:16vh 0 12vh}
+  .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px 6px 8px;font-size:.82rem;color:var(--mut);background:rgba(255,255,255,.02)}
+  .badge i{width:6px;height:6px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--a1)}
+  h1{font-weight:500;font-size:clamp(3rem,9.5vw,8rem);line-height:.95;letter-spacing:-.055em;margin:28px 0 26px}
+  h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+  h1 .ln span{display:inline-block;transform:translateY(100%);animation:up 1.1s cubic-bezier(.16,1,.3,1) forwards;
+    background:linear-gradient(180deg,#fff 30%,#9aa0aa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 .ln:nth-child(2) span{animation-delay:.08s}
+  @keyframes up{to{transform:none}}
+  .sub{max-width:520px;color:var(--mut);font-size:1.15rem;line-height:1.55;opacity:0;animation:fade .9s .35s forwards}
+  @keyframes fade{to{opacity:1}}
+  .cta{display:flex;gap:12px;margin-top:34px;opacity:0;animation:fade .9s .5s forwards}
+  .btn{height:44px;padding:0 18px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:.95rem;transition:background .2s,border-color .2s}
+  .btn.pri{background:var(--txt);color:#000} .btn.pri:hover{background:#fff}
+  .btn.sec{border:1px solid var(--line);background:rgba(255,255,255,.03)} .btn.sec:hover{border-color:rgba(255,255,255,.2)}
+  .btn .k{transition:transform .2s} .btn:hover .k{transform:translateX(3px)}
+  h2{font-weight:500;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.035em;margin:10px 0 36px}
+  section{padding:70px 0}
+  /* spotlight cards: the border lights up where the cursor is, across the whole grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{position:relative;border-radius:16px;padding:1px;background:var(--line);overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,-999px) var(--y,-999px),rgba(45,212,191,.55),transparent 45%);opacity:var(--o,0);transition:opacity .4s}
+  .card .in{position:relative;height:100%;border-radius:15px;background:#0a0b0e;padding:26px;display:flex;flex-direction:column;min-height:210px}
+  .card .in::before{content:"";position:absolute;inset:0;border-radius:15px;background:radial-gradient(600px circle at var(--x,-999px) var(--y,-999px),rgba(255,255,255,.045),transparent 40%);opacity:var(--o,0);transition:opacity .4s;pointer-events:none}
+  .card h3{font-weight:500;font-size:1.35rem;letter-spacing:-.02em;margin:auto 0 6px}
+  .card p{color:var(--mut);font-size:.93rem;line-height:1.5}
+  .card .top{display:flex;justify-content:space-between}
+  .card .arr{color:var(--mut);transition:transform .25s,color .25s}
+  a.card:hover .arr{transform:translate(3px,-3px);color:var(--txt)}
+  .span2{grid-column:span 2}
+  .cv .in{background:linear-gradient(135deg,rgba(45,212,191,.12),rgba(245,165,36,.06) 60%,#0a0b0e)}
+  .cv h3{font-size:2rem}
+  .st{display:inline-flex;gap:6px;align-items:center}
+  .st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--a1))}
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s cubic-bezier(.16,1,.3,1)}
+  .rv.on{opacity:1;transform:none}
+  .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+  form{display:grid;gap:10px}
+  input,textarea{background:#0a0b0e;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--txt);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+  input:focus,textarea:focus{border-color:rgba(45,212,191,.6);box-shadow:0 0 0 4px rgba(45,212,191,.12)}
+  form .btn{border:0;cursor:pointer;justify-self:start;font:inherit}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;display:flex;justify-content:space-between}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}.span2{grid-column:auto}.contact{grid-template-columns:1fr}header nav a:not(:last-child){display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .ln span{transform:none}.sub,.cta{opacity:1}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><div class="light"></div><div class="dots"></div></div>
+<div class="wrap">
+  <header><a class="logo" href="#">Malin Anderson</a><nav><a href="#work">Projects</a><a href="https://malinanderson97.github.io/CV/">CV</a><a href="#contact">Contact</a></nav></header>
+  <section class="hero">
+    <span class="badge"><i></i>Open to finance and economics internships</span>
+    <h1><span class="ln"><span>Economics,</span></span><span class="ln"><span>built to run.</span></span></h1>
+    <p class="sub">I'm Malin, a PPE student at Sussex. I turn macroeconomic theory into working software, and I run a few small businesses on the side.</p>
+    <div class="cta"><a class="btn pri" href="https://malinanderson97.github.io/CV/">View CV <span class="k">→</span></a><a class="btn sec" href="#contact">Get in touch</a></div>
+  </section>
+  <section id="work">
+    <div class="mono">Selected work</div><h2>Projects</h2>
+    <div class="grid" id="grid">
+      <a class="card span2 cv rv" href="https://malinanderson97.github.io/CV/"><div class="in"><div class="top mono"><span>Curriculum vitae</span><span class="arr">↗</span></div><h3>My CV</h3><p>Education, experience and every project in full.</p></div></a>
+      <a class="card rv" href="#contact"><div class="in"><div class="top mono"><span class="st" style="--c:var(--a2)">Demo on request</span><span class="arr">↗</span></div><h3>Economo</h3><p>Blanchard's IS-LM, PC and UIP as a live macro engine. In talks with Pearson.</p></div></a>
+      <a class="card rv" href="#contact"><div class="in"><div class="top mono"><span class="st" style="--c:var(--a2)">Demo on request</span><span class="arr">↗</span></div><h3>Chat Together</h3><p>Group AI chat with b.o.b as mediator.</p></div></a>
+      <a class="card rv" href="https://www.vestiairecollective.com/profile/29441705/" target="_blank" rel="noopener"><div class="in"><div class="top mono"><span class="st">Live</span><span class="arr">↗</span></div><h3>Put It on Boutique</h3><p>Second-hand fashion, two staff, 5% to Marie Curie.</p></div></a>
+      <a class="card rv" href="https://ready72.uk" target="_blank" rel="noopener"><div class="in"><div class="top mono"><span class="st">Live</span><span class="arr">↗</span></div><h3>Ready72</h3><p>Every UK-recommended emergency supply in one basket.</p></div></a>
+      <a class="card rv" href="https://tracers-two.vercel.app" target="_blank" rel="noopener"><div class="in"><div class="top mono"><span class="st">Live</span><span class="arr">↗</span></div><h3>Tracers</h3><p>A mobile finger-racing game.</p></div></a>
+      <a class="card span2 rv" href="#contact"><div class="in"><div class="top mono"><span class="st" style="--c:#8b9cf7">In development</span><span class="arr">↗</span></div><h3>S&amp;P 500 paper trader</h3><p>A paper trading model built on S&amp;P 500 historical data.</p></div></a>
+    </div>
+  </section>
+  <section id="contact" class="contact">
+    <div class="rv"><div class="mono">Contact</div><h2>Let's talk.</h2><p style="color:var(--mut)">Internships, demos or collaborations.</p></div>
+    <form class="rv" action="https://formsubmit.co/malinanderson97@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from your website">
+      <input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email" required>
+      <textarea name="message" rows="5" placeholder="Message" required></textarea>
+      <button class="btn pri">Send message <span class="k">→</span></button>
+    </form>
+  </section>
+  <footer class="mono"><span>© Malin Anderson</span><span>Brighton, UK</span></footer>
+</div>
+<script>
+const cards=[...document.querySelectorAll('.card')], grid=document.getElementById('grid');
+grid.addEventListener('pointermove',e=>cards.forEach(c=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');c.style.setProperty('--o',1)}));
+grid.addEventListener('pointerleave',()=>cards.forEach(c=>c.style.setProperty('--o',0)));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*60+'ms';io.observe(el)});
+</script>
+</body>
+</html>

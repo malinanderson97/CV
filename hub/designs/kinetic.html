@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malin Anderson · Kinetic</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--y:#ffe14d;--k:#111;--w:#fafafa;--b:#3a3bff;--p:#ff4f9a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--w);color:var(--k);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+  a{color:inherit}
+  header{display:flex;justify-content:space-between;padding:20px 28px;font-weight:700;text-transform:uppercase;font-size:.85rem;position:fixed;inset:0 0 auto;z-index:10;mix-blend-mode:difference;color:#fff}
+  header nav a{margin-left:20px;text-decoration:none}
+  .hero{height:100vh;min-height:620px;background:var(--y);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+  .row{white-space:nowrap;font-family:'Anton',sans-serif;font-size:clamp(5rem,17vw,15rem);line-height:.86;text-transform:uppercase}
+  .row span{display:inline-block;padding-right:.25em}
+  .r1{animation:l 22s linear infinite}
+  .r2{animation:r 26s linear infinite;-webkit-text-stroke:2px var(--k);color:transparent}
+  .r3{animation:l 30s linear infinite;color:var(--b)}
+  @keyframes l{to{transform:translateX(-50%)}} @keyframes r{from{transform:translateX(-50%)}to{transform:none}}
+  .sticker{position:absolute;right:7%;bottom:9%;width:170px;height:170px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:.9rem;text-transform:uppercase;animation:spin 14s linear infinite;text-decoration:none}
+  .sticker:hover{animation-play-state:paused;transform:scale(1.08)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .intro{padding:120px 28px;max-width:1200px;margin:0 auto;font-size:clamp(1.6rem,3.6vw,3rem);font-weight:500;line-height:1.15;letter-spacing:-.02em}
+  .intro .w{display:inline-block;opacity:.12;transition:opacity .4s}
+  .intro .w.on{opacity:1}
+  .intro mark{background:var(--y);padding:0 .1em}
+  .h{font-family:'Anton',sans-serif;font-size:clamp(3rem,9vw,8rem);text-transform:uppercase;padding:0 28px;line-height:.9}
+  .scroller{display:flex;gap:24px;padding:40px 28px 100px;overflow-x:auto;scroll-snap-type:x mandatory}
+  .card{flex:0 0 min(380px,82vw);height:480px;scroll-snap-align:start;padding:26px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;border:3px solid var(--k);transition:transform .25s}
+  .card:hover{transform:rotate(-2deg) translateY(-8px)}
+  .card:nth-child(4n+1){background:var(--b);color:#fff} .card:nth-child(4n+2){background:var(--p);color:#fff}
+  .card:nth-child(4n+3){background:var(--y)} .card:nth-child(4n){background:var(--k);color:var(--w)}
+  .card .n{font-family:'Anton';font-size:5rem;line-height:1;opacity:.35}
+  .card h3{font-family:'Anton';font-size:3rem;text-transform:uppercase;line-height:.95;margin-bottom:12px}
+  .card .t{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border:2px solid currentColor;padding:4px 8px;align-self:flex-start}
+  .contact{background:var(--k);color:var(--w);padding:100px 28px}
+  .contact .h{padding:0;margin-bottom:40px;color:var(--y)}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1000px}
+  input,textarea{background:transparent;border:3px solid var(--w);color:var(--w);font:inherit;font-size:1.2rem;padding:16px;outline:none}
+  input:focus,textarea:focus{border-color:var(--y)}
+  textarea{grid-column:1/-1;min-height:150px}
+  button{grid-column:1/-1;justify-self:start;background:var(--y);border:0;font-family:'Anton';font-size:2rem;text-transform:uppercase;padding:14px 34px;cursor:pointer;transition:transform .2s}
+  button:hover{transform:scale(1.05) rotate(-2deg)}
+  @media(max-width:700px){form{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.intro .w{opacity:1}}
+</style>
+</head>
+<body>
+<header><span>Malin Anderson</span><nav><a href="#work">Work</a><a href="https://malinanderson97.github.io/CV/">CV</a><a href="#contact">Contact</a></nav></header>
+<section class="hero">
+  <div class="row r1"><span>Malin Anderson</span><span>Malin Anderson</span><span>Malin Anderson</span><span>Malin Anderson</span></div>
+  <div class="row r2"><span>Economics</span><span>Policy</span><span>Builder</span><span>Economics</span><span>Policy</span><span>Builder</span></div>
+  <div class="row r3"><span>PPE · Sussex</span><span>Brighton</span><span>PPE · Sussex</span><span>Brighton</span></div>
+  <a class="sticker" href="https://malinanderson97.github.io/CV/">Read my<br>CV ↗</a>
+</section>
+<p class="intro" id="intro">Third-year PPE at Sussex, specialising in <mark>monetary policy</mark> and financial econometrics. I co-founded the PPE society, built a macroeconomics engine that Pearson is looking at, run a resale business with two employees, and dance salsa every weekend.</p>
+<h2 class="h" id="work">Things I've built →</h2>
+<div class="scroller">
+  <a class="card" href="#contact"><span class="n">01</span><div><h3>Economo</h3><p>Blanchard's IS-LM, PC and UIP as a live, interactive macro engine.</p></div><span class="t">Demo on request</span></a>
+  <a class="card" href="#contact"><span class="n">02</span><div><h3>Chat Together</h3><p>Group AI chat with b.o.b as a friendly mediator.</p></div><span class="t">Demo on request</span></a>
+  <a class="card" href="https://www.vestiairecollective.com/profile/29441705/"><span class="n">03</span><div><h3>Put It on Boutique</h3><p>Second-hand fashion, two staff, 5% to Marie Curie.</p></div><span class="t">Visit shop ↗</span></a>
+  <a class="card" href="https://ready72.uk"><span class="n">04</span><div><h3>Ready72</h3><p>UK emergency supplies in one click.</p></div><span class="t">ready72.uk ↗</span></a>
+  <a class="card" href="https://tracers-two.vercel.app"><span class="n">05</span><div><h3>Tracers</h3><p>A mobile finger-racing game.</p></div><span class="t">Play ↗</span></a>
+  <a class="card" href="#contact"><span class="n">06</span><div><h3>S&amp;P Trader</h3><p>Paper trading on S&amp;P 500 history.</p></div><span class="t">In development</span></a>
+</div>
+<section class="contact" id="contact">
+  <h2 class="h">Say hello</h2>
+  <form action="https://formsubmit.co/malinanderson97@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New message from your website">
+    <input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email" required>
+    <textarea name="message" placeholder="Message" required></textarea>
+    <button>Send →</button>
+  </form>
+</section>
+<script>
+const intro = document.getElementById('intro');
+intro.innerHTML = intro.innerHTML.replace(/(<mark>.*?<\/mark>|[^\s<]+)/g, '<span class="w">$1</span>');
+const ws = [...intro.querySelectorAll('.w')];
+const upd = () => { const r = intro.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .3)));
+  ws.forEach((w, i) => w.classList.toggle('on', i / ws.length < p)); };
+addEventListener('scroll', upd, {passive:true}); upd();
+</script>
+</body>
+</html>

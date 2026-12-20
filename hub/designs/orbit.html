@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malin Anderson · Orbit</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0b1020;color:#e9e6dd;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+  a{color:inherit}
+  .stage{position:relative;height:100vh;min-height:640px;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+  .center h1{font-family:'Instrument Serif';font-weight:400;font-size:clamp(2.6rem,6.5vw,5.2rem);line-height:.95}
+  .center h1 i{color:#f2b880}
+  .center p{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#9aa3c0;margin-top:12px}
+  .planet{position:absolute;transform:translate(-50%,-50%);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;transition:filter .2s}
+  .planet b{display:block;border-radius:50%;box-shadow:inset -6px -6px 14px rgba(0,0,0,.45),0 0 24px var(--c);background:radial-gradient(circle at 35% 30%,#fff8,var(--c) 45%);transition:transform .25s}
+  .planet span{font-size:.78rem;white-space:nowrap;background:rgba(11,16,32,.75);padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.15)}
+  .planet:hover b{transform:scale(1.35)}
+  .hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:.75rem;color:#9aa3c0;letter-spacing:.12em;text-transform:uppercase}
+  .panel{position:fixed;right:24px;top:24px;width:min(360px,calc(100vw - 48px));background:rgba(20,26,48,.92);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:24px;backdrop-filter:blur(10px);transform:translateX(120%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:5}
+  .panel.open{transform:none}
+  .panel h3{font-family:'Instrument Serif';font-size:2.2rem;font-weight:400;margin-bottom:6px}
+  .panel .t{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#f2b880}
+  .panel p{color:#c3c8da;margin:10px 0 18px;line-height:1.5}
+  .panel a.go{display:inline-block;background:#f2b880;color:#0b1020;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:500}
+  .panel .x{position:absolute;right:16px;top:12px;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}
+  section{max-width:760px;margin:0 auto;padding:90px 28px}
+  section h2{font-family:'Instrument Serif';font-weight:400;font-size:3rem;margin-bottom:24px}
+  section h2 i{color:#f2b880}
+  form{display:grid;gap:14px}
+  input,textarea{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px;color:#fff;font:inherit;outline:none}
+  input:focus,textarea:focus{border-color:#f2b880}
+  button{background:#f2b880;border:0;border-radius:99px;padding:14px;font:inherit;font-weight:500;cursor:pointer}
+  footer{text-align:center;color:#6b7392;font-size:.8rem;padding-bottom:40px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="sky"></canvas>
+  <div class="center"><h1>Malin<br><i>Anderson</i></h1><p>PPE · Sussex · Brighton</p></div>
+  <div id="planets"></div>
+  <div class="hint">Click a planet to explore · scroll to get in touch</div>
+</div>
+<aside class="panel" id="panel"><button class="x" onclick="panel.classList.remove('open')">×</button><div class="t" id="pt"></div><h3 id="ph"></h3><p id="pp"></p><a class="go" id="pa"></a></aside>
+<section id="contact">
+  <h2>Send a <i>signal</i></h2>
+  <form action="https://formsubmit.co/malinanderson97@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New message from your website">
+    <input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required>
+    <textarea name="message" rows="5" placeholder="Message" required></textarea><button>Transmit →</button>
+  </form>
+</section>
+<footer>© Malin Anderson</footer>
+<script>
+const P = [
+  {n:'My CV',t:'Curriculum vitae',d:'Education, experience and every project in full.',a:'Open CV',h:'https://malinanderson97.github.io/CV/',c:'#f2b880',r:.2,s:30,sp:.10},
+  {n:'Economo',t:'Demo on request',d:"Blanchard's IS-LM, PC and UIP as a live macro engine. In talks with Pearson.",a:'Request demo',h:'#contact',c:'#7dd3fc',r:.3,s:24,sp:.07},
+  {n:'Chat Together',t:'Demo on request',d:'Group AI chat, mediated by b.o.b.',a:'Request demo',h:'#contact',c:'#c4b5fd',r:.38,s:20,sp:-.055},
+  {n:'Boutique',t:'Live',d:'Second-hand fashion resale with two employees. 5% to Marie Curie.',a:'Visit shop',h:'https://www.vestiairecollective.com/profile/29441705/',c:'#fda4af',r:.45,s:18,sp:.045},
+  {n:'Ready72',t:'Live',d:'Every UK-recommended emergency supply in one basket.',a:'ready72.uk',h:'https://ready72.uk',c:'#86efac',r:.3,s:15,sp:.07},
+  {n:'Tracers',t:'Live',d:'A mobile finger-racing game.',a:'Play',h:'https://tracers-two.vercel.app',c:'#fde68a',r:.45,s:13,sp:.045},
+  {n:'S&P Trader',t:'In development',d:'Paper trading model on S&P 500 history.',a:'Ask about it',h:'#contact',c:'#a5b4fc',r:.38,s:14,sp:-.055},
+];
+P.forEach((p,i)=>p.o=i*0.9+ (i%2)*2);
+const st=document.getElementById('stage'),cv=document.getElementById('sky'),ctx=cv.getContext('2d'),wrap=document.getElementById('planets');
+const els=P.map(p=>{const a=document.createElement('a');a.className='planet';a.href='#';a.style.setProperty('--c',p.c);
+  a.innerHTML=`<b style="width:${p.s*2}px;height:${p.s*2}px"></b><span>${p.n}</span>`;
+  a.onclick=e=>{e.preventDefault();pt.textContent=p.t;ph.textContent=p.n;pp.textContent=p.d;pa.textContent=p.a+' →';pa.href=p.h;panel.classList.add('open')};
+  wrap.appendChild(a);return a});
+let W,H,stars=[];const rs=()=>{W=st.clientWidth;H=st.clientHeight;cv.width=W;cv.height=H;stars=Array.from({length:220},()=>[Math.random()*W,Math.random()*H,Math.random()*1.3+.2,Math.random()*6])};
+addEventListener('resize',rs);rs();
+let paused=null;els.forEach((e,i)=>{e.onmouseenter=()=>paused=i;e.onmouseleave=()=>paused=null});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let T=0,last=performance.now();
+function f(now){const dt=(now-last)/1000;last=now;if(paused===null&&!reduce)T+=dt;
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s=>{ctx.fillStyle=`rgba(255,255,255,${.35+.35*Math.sin(now/900+s[3])})`;ctx.fillRect(s[0],s[1],s[2],s[2])});
+  const m=Math.min(W,H),cx=W/2,cy=H/2;
+  [...new Set(P.map(p=>p.r))].forEach(r=>{ctx.strokeStyle='rgba(255,255,255,.09)';ctx.beginPath();ctx.ellipse(cx,cy,r*m*1.25,r*m*.8,0,0,7);ctx.stroke()});
+  P.forEach((p,i)=>{const a=p.o+T*p.sp*2*Math.PI/6;els[i].style.left=cx+Math.cos(a)*p.r*m*1.25+'px';els[i].style.top=cy+Math.sin(a)*p.r*m*.8+'px';els[i].style.zIndex=Math.sin(a)>0?3:1});
+  requestAnimationFrame(f)}
+requestAnimationFrame(f);
+</script>
+</body>
+</html>

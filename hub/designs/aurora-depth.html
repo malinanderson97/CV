@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malin Anderson · Depth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#04070d;--txt:#eef2f7;--mut:#8b97a8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:clip;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  /* layered aurora: blue / teal / emerald, slow */
+  .sky{position:fixed;inset:0;z-index:-2;overflow:hidden}
+  .sky i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+  .sky i:nth-child(1){width:60vw;height:40vw;left:-10vw;top:-12vw;background:#1d4ed8;animation:f1 20s ease-in-out infinite alternate}
+  .sky i:nth-child(2){width:50vw;height:34vw;right:-12vw;top:6vh;background:#0d9488;animation:f2 24s ease-in-out infinite alternate}
+  .sky i:nth-child(3){width:40vw;height:30vw;left:30vw;top:50vh;background:#065f46;animation:f1 28s ease-in-out infinite alternate-reverse}
+  @keyframes f1{to{transform:translate(8vw,6vh) scale(1.15)}} @keyframes f2{to{transform:translate(-10vw,10vh) scale(1.2)}}
+  .beam{position:fixed;left:50%;top:-20vh;width:70vw;height:110vh;transform:translateX(-50%);z-index:-1;pointer-events:none;
+    background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(186,230,253,.14) 180deg,transparent 200deg);filter:blur(10px)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+  header{position:sticky;top:14px;z-index:9;margin-top:14px;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 20px;border-radius:16px;
+    background:rgba(10,16,28,.55);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+  header b{font-weight:600;letter-spacing:-.02em} header nav{display:flex;gap:4px}
+  header nav a{padding:8px 14px;border-radius:10px;font-size:.88rem;color:var(--mut);transition:background .2s,color .2s}
+  header nav a:hover{background:rgba(255,255,255,.06);color:var(--txt)}
+  .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 0}
+  .eyebrow{font-size:.82rem;color:#99f6e4;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+  /* variable-weight name: thins out as you scroll */
+  h1{font-size:clamp(3.2rem,11vw,9.5rem);line-height:.9;letter-spacing:-.05em;font-weight:var(--w,800);font-variation-settings:'wght' var(--w,800);transition:font-weight .1s}
+  h1 span{display:block;background:linear-gradient(180deg,#fff,#b6c3d6 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--mut);max-width:520px;font-size:1.1rem;line-height:1.6;margin:26px 0 30px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .btn{padding:13px 22px;border-radius:12px;font-weight:500;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn.pri{background:#eef2f7;color:#04070d;box-shadow:0 8px 30px rgba(153,246,228,.18)} .btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(153,246,228,.3)}
+  .btn.glass{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)} .btn.glass:hover{background:rgba(255,255,255,.09)}
+  /* glass 2.0 cards with depth */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:18px;padding:40px 0 100px;perspective:1200px}
+  .g{position:relative;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;transform-style:preserve-3d;
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 0 rgba(0,0,0,.4),0 20px 40px -20px rgba(0,0,0,.6);
+    transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+  .g > *{transform:translateZ(30px)}
+  .g:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 rgba(0,0,0,.4),0 40px 60px -20px rgba(0,0,0,.7)}
+  .g::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.1) 45%,transparent 60%);
+    background-size:250% 100%;background-position:var(--sh,100%) 0;pointer-events:none}
+  .g .t{position:absolute;top:22px;left:24px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#99f6e4}
+  .g h3{font-size:1.45rem;font-weight:600;letter-spacing:-.025em;margin-bottom:6px}
+  .g p{color:#b4c0d0;font-size:.92rem}
+  .s2{grid-column:span 2} .r2{grid-row:span 2}
+  .cv{background:linear-gradient(150deg,rgba(29,78,216,.45),rgba(13,148,136,.3) 60%,rgba(255,255,255,.03))}
+  .cv h3{font-size:2.2rem}
+  form{display:grid;gap:10px;margin-top:40px}
+  input,textarea{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;color:var(--txt);font:inherit;outline:none}
+  input:focus,textarea:focus{border-color:rgba(153,246,228,.5)}
+  form button{border:0;cursor:pointer;font:inherit}
+  .rv{opacity:0;transform:translateY(30px) rotateX(8deg);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}
+  .rv.on{opacity:1;transform:none}
+  footer{text-align:center;color:var(--mut);font-size:.8rem;padding-bottom:40px}
+  @media(max-width:860px){.bento{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.bento{grid-template-columns:1fr;grid-auto-rows:auto}.s2{grid-column:auto}.r2{grid-row:auto}.g{min-height:180px}header nav a:not(:last-child){display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="sky"><i></i><i></i><i></i></div><div class="beam"></div>
+<div class="wrap">
+  <header><b>MA</b><nav><a href="#work">Projects</a><a href="https://malinanderson97.github.io/CV/">CV</a><a href="#contact">Contact</a></nav></header>
+  <section class="hero">
+    <div class="eyebrow">PPE · University of Sussex · Brighton</div>
+    <h1 id="nm"><span>Malin</span><span>Anderson</span></h1>
+    <p>Economics student who builds things: macro simulators, AI apps and small businesses.</p>
+    <div class="cta"><a class="btn pri" href="https://malinanderson97.github.io/CV/">View CV</a><a class="btn glass" href="#work">See projects</a></div>
+  </section>
+  <section class="bento" id="work">
+    <a class="g s2 r2 cv rv" href="https://malinanderson97.github.io/CV/"><span class="t">Curriculum vitae</span><h3>My CV →</h3><p>Education, experience and every project in full.</p></a>
+    <a class="g s2 rv" href="#contact"><span class="t">Demo on request</span><h3>Economo</h3><p>Interactive IS-LM, PC and UIP models. In talks with Pearson.</p></a>
+    <a class="g rv" href="#contact"><span class="t">Demo on request</span><h3>Chat Together</h3><p>Group AI, mediated by b.o.b.</p></a>
+    <a class="g rv" href="https://www.vestiairecollective.com/profile/29441705/" target="_blank" rel="noopener"><span class="t">Live</span><h3>Boutique</h3><p>Resale fashion, 2 staff.</p></a>
+    <a class="g rv" href="https://ready72.uk" target="_blank" rel="noopener"><span class="t">Live</span><h3>Ready72</h3><p>Emergency kits, UK.</p></a>
+    <a class="g rv" href="https://tracers-two.vercel.app" target="_blank" rel="noopener"><span class="t">Live</span><h3>Tracers</h3><p>Finger-racing game.</p></a>
+    <a class="g s2 rv" href="#contact"><span class="t">In development</span><h3>S&amp;P 500 paper trader</h3><p>Trading model on historical index data.</p></a>
+    <div class="g s2 r2 rv" id="contact"><span class="t">Contact</span>
+      <form action="https://formsubmit.co/malinanderson97@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from your website">
+        <input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required>
+        <textarea name="message" rows="3" placeholder="Message" required></textarea><button class="btn pri">Send message</button>
+      </form></div>
+    <div class="g s2 rv"><span class="t">About</span><h3>PPE, third year</h3><p>Monetary policy, financial econometrics, ethics. Co-founded the PPE society. Salsa on weekends.</p></div>
+  </section>
+  <footer>© Malin Anderson · Brighton</footer>
+</div>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, nm=document.getElementById('nm');
+if(!reduce) addEventListener('scroll',()=>{const p=Math.min(1,scrollY/(innerHeight*.7));nm.style.setProperty('--w',Math.round(800-p*600));nm.style.opacity=1-p*.6},{passive:true});
+document.querySelectorAll('.g').forEach(g=>{
+  g.addEventListener('pointermove',e=>{if(reduce||g.querySelector('form'))return;const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    g.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*10}deg) translateZ(10px)`;g.style.setProperty('--sh',(1-x)*100+'%')});
+  g.addEventListener('pointerleave',()=>{g.style.transform='';g.style.setProperty('--sh','100%')});
+});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='0ms',{once:true})});
+</script>
+</body>
+</html>
