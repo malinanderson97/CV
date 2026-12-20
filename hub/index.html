@@ -244,6 +244,9 @@
   <footer>© Malin Anderson · Brighton</footer>
 </div>
 <script>
+// always open at the top (unless a section link like #contact was used)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) { scrollTo(0, 0); addEventListener('load', () => scrollTo(0, 0)); }
 document.querySelectorAll('.g').forEach(g => {
   g.addEventListener('pointermove', e => { const r = g.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     g.style.setProperty('--mx', x * 100 + '%'); g.style.setProperty('--my', y * 100 + '%');
