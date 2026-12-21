@@ -32,6 +32,6 @@ Before university, I worked as a marketing manager for music festivals, apps, an
 * A data analytics funnel system for the selection of statistical instruments, able to suggest and design a bespoke statistical analysis framework for a wide variety of brief requirements.
 
 ## Smaller projects
-* **Doomsday:** a free offline survival kit that puts a library of survival, medical and repair knowledge, plus AI assistants, on your own drive, so it still works without the internet or power grid. [malinanderson97.github.io/Doomsday](https://malinanderson97.github.io/Doomsday/)
+* **Alexandria Drive:** a free, offline, searchable mega-library of survival, medical and repair knowledge, plus AI assistants, that runs from your own drive, so it still works without the internet or power grid. [malinanderson97.github.io/Alexandria-Drive](https://malinanderson97.github.io/Alexandria-Drive/)
 * **Ready72:** a site that allows people to instantly purchase all the emergency supplies as advised by the UK government. [ready72.uk](https://ready72.uk)
 * **Tracers:** a small mobile finger racing game. [tracers-two.vercel.app](https://tracers-two.vercel.app)
