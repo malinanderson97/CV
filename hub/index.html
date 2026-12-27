@@ -20,12 +20,41 @@
   header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
   .logo{font-family:'Syne';font-weight:800;font-size:1.2rem}
   .pill{padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);text-decoration:none;font-size:.85rem}
-  .hero{padding:12vh 0 10vh;text-align:center}
-  .hero small{display:inline-block;margin-bottom:26px}
-  h1{font-family:'Syne';font-weight:800;font-size:clamp(2.2rem,11vw,9rem);line-height:.9;letter-spacing:-.04em;background:linear-gradient(120deg,#fff 20%,#c4b5fd 45%,#67e8f9 60%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
-  @keyframes sh{to{background-position:-250% 0}}
-  .hero p{max-width:560px;margin:26px auto 34px;color:#c8c8e0;font-size:1.1rem}
-  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero{padding:7vh 0 9vh}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:5vh;flex-wrap:wrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #mark{display:block;width:100%;touch-action:pan-y}
+  .hero-row{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:end;margin-top:6vh}
+  .hero p{max-width:440px;margin:0 0 30px;color:#c8c8e0;font-size:1.1rem}
+  .reel{position:relative;display:block;text-decoration:none;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#000;aspect-ratio:16/10;clip-path:inset(50% 50% 50% 50%);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+  body.ready .reel{clip-path:inset(0 0 0 0)}
+  .reel canvas{width:100%;height:100%;display:block}
+  .reel-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:12px 14px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(transparent,rgba(5,4,14,.85));padding-top:30px}
+  .reel-cap b{font-weight:500;color:#a5b4fc}
+  .hero .fade{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+  body.ready .hero .fade{opacity:1;transform:none}
+  body.ready .hero .fade.d2{transition-delay:.15s} body.ready .hero .fade.d3{transition-delay:.3s}
+  @media(max-width:760px){.hero-row{grid-template-columns:1fr;gap:34px}}
+  /* intro */
+  #intro{position:fixed;inset:0;z-index:100;pointer-events:none}
+  #intro canvas{position:absolute;inset:0;width:100%;height:100%}
+  #intro .cnt{position:absolute;left:28px;bottom:24px;font:500 .78rem 'Manrope';letter-spacing:.16em;text-transform:uppercase;color:#a5b4fc;transition:opacity .3s}
+  #intro .cnt b{display:block;font:800 clamp(3rem,12vw,8rem)/1 'Syne';letter-spacing:-.04em;color:#fff;margin-top:6px}
+  #intro.out .cnt{opacity:0}
+  /* cursor */
+  .cur,.cur-l{position:fixed;left:0;top:0;pointer-events:none;z-index:90;display:none}
+  .cur{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;mix-blend-mode:difference}
+  .cur-l{width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:#0b0a16;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;display:none;align-items:center;justify-content:center;gap:6px;transform:scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .cur-l svg{width:10px;height:10px}
+  @media(hover:hover) and (pointer:fine){
+    body.cc,body.cc a,body.cc button{cursor:none}
+    body.cc .cur{display:block} body.cc .cur-l{display:flex}
+    body.cc input,body.cc textarea{cursor:text}
+  }
+  body.cc.on-l .cur-l{transform:scale(1)} body.cc.on-l .cur{opacity:0}
+  body.cc.on-a .cur{transform:scale(4.5);transition:transform .25s}
+  body.cc.on-f .cur{opacity:0}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
   .cta a{padding:14px 24px;border-radius:99px;text-decoration:none;font-weight:500;transition:transform .2s}
   .cta a:hover{transform:translateY(-3px)}
   .cta .main{background:#fff;color:#07060f}
@@ -135,14 +164,25 @@
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><canvas></canvas><div class="cnt">Malin Anderson<b id="pct">00</b></div></div>
+<div class="cur"></div><div class="cur-l"><span>Open</span><svg viewBox="0 0 5 5" fill="currentColor"><path d="M1 0h1v1H1zM2 1h1v1H2zM3 2h1v1H3zM2 3h1v1H2zM1 4h1v1H1z"/></svg></div>
 <div class="blobs"><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
   <header><span class="logo">MA</span><a class="pill" href="#contact">Contact</a></header>
   <section class="hero">
-    <small class="pill">PPE · University of Sussex · Brighton</small>
-    <h1>Malin<br>Anderson</h1>
-    <p>Economics student who builds things: macro simulators, AI apps and small businesses.</p>
-    <div class="cta"><a class="main" href="https://malinanderson97.github.io/CV/">View CV</a><a class="pill" href="#work">See projects</a></div>
+    <div class="hero-top fade"><small class="pill">PPE · University of Sussex · Brighton</small><span class="t2">Portfolio · 2026</span></div>
+    <h1 class="sr">Malin Anderson</h1>
+    <canvas id="mark" aria-hidden="true"></canvas>
+    <div class="hero-row">
+      <div class="fade d2">
+        <p>Economics student who builds things: macro simulators, AI apps and small businesses.</p>
+        <div class="cta"><a class="main" href="https://malinanderson97.github.io/CV/">View CV</a><a class="pill" href="#work">See projects</a></div>
+      </div>
+      <a class="reel" id="reel" href="https://www.ready72.uk" target="_blank" rel="noopener" data-cursor="Visit">
+        <canvas id="reelc" width="960" height="600"></canvas>
+        <div class="reel-cap"><b id="rn">01 / 04</b><span id="rt">Ready72</span></div>
+      </a>
+    </div>
   </section>
   <section class="work" id="work">
     <div class="work-head"><span class="t2">Projects</span><span class="t2">07</span></div>
@@ -152,7 +192,7 @@
     </div>
     <div class="wgrid">
 
-      <a class="w rv" href="#contact" data-subject="Economo">
+      <a class="w rv" data-cursor="Demo" href="#contact" data-subject="Economo">
         <div class="frame">
           <svg viewBox="0 0 320 200" class="viz">
             <g class="grid"><path d="M60 30V170H290"/></g>
@@ -169,7 +209,7 @@
         <p>A textbook-faithful macro simulation engine: Blanchard's IS-LM, PC and UIP models with live equations. In talks with Pearson.</p>
       </a>
 
-      <a class="w rv" href="#contact" data-subject="Chat Together">
+      <a class="w rv" data-cursor="Demo" href="#contact" data-subject="Chat Together">
         <div class="frame">
           <svg viewBox="0 0 320 200" class="viz chat">
             <g class="b b1"><rect x="40" y="34" width="130" height="26" rx="13"/><circle cx="26" cy="47" r="8" class="av a1"/></g>
@@ -183,7 +223,7 @@
         <p>Group AI chat that breaks the echo chamber. b.o.b, a friendly agent, mediates conversations between partners, teams and friends.</p>
       </a>
 
-      <a class="w rv" href="https://malinanderson97.github.io/Alexandria-Drive/" target="_blank" rel="noopener">
+      <a class="w rv" data-cursor="Open" href="https://malinanderson97.github.io/Alexandria-Drive/" target="_blank" rel="noopener">
         <div class="frame">
           <svg viewBox="0 0 320 200" class="viz dd">
             <rect x="70" y="40" width="180" height="116" rx="10" class="scr"/>
@@ -200,7 +240,7 @@
         <p>A free, offline, searchable mega-library: survival, medical and repair knowledge plus AI assistants on your own drive, so it still works without the internet or power grid.</p>
       </a>
 
-      <a class="w rv" href="https://www.vestiairecollective.com/profile/29441705/" target="_blank" rel="noopener">
+      <a class="w rv" data-cursor="Open" href="https://www.vestiairecollective.com/profile/29441705/" target="_blank" rel="noopener">
         <div class="frame">
           <svg viewBox="0 0 320 200" class="viz hang">
             <path d="M30 40H290" class="rail"/>
@@ -214,7 +254,7 @@
         <p>Second-hand fashion resale, now with two employees. 5% of profits go to Marie Curie.</p>
       </a>
 
-      <a class="w rv" href="https://ready72.uk" target="_blank" rel="noopener">
+      <a class="w rv" data-cursor="Open" href="https://ready72.uk" target="_blank" rel="noopener">
         <div class="frame">
           <svg viewBox="0 0 320 200" class="viz kit">
             <path d="M100 100h120v70H100z" class="box"/><path d="M100 100l-14-18h148l-14 18" class="box lid"/>
@@ -229,7 +269,7 @@
         <p>Buy every emergency supply the UK government recommends, in one go.</p>
       </a>
 
-      <a class="w rv" href="https://tracers-two.vercel.app" target="_blank" rel="noopener">
+      <a class="w rv" data-cursor="Open" href="https://tracers-two.vercel.app" target="_blank" rel="noopener">
         <div class="frame">
           <svg viewBox="0 0 320 200" class="viz trc">
             <path id="trk" d="M60 150C40 90 90 40 150 60S240 150 270 90 230 30 200 40" class="track"/>
@@ -241,7 +281,7 @@
         <p>A small mobile finger-racing game. Best played on your phone.</p>
       </a>
 
-      <a class="w rv" href="#contact" data-subject="the S&amp;P 500 paper trader">
+      <a class="w rv" data-cursor="Demo" href="#contact" data-subject="the S&amp;P 500 paper trader">
         <div class="frame">
           <svg viewBox="0 0 320 200" class="viz spx">
             <g class="gl"><path d="M30 50H290M30 100H290M30 150H290"/></g>
@@ -258,7 +298,7 @@
   </section>
 
   <section class="bento" id="more">
-    <a class="g s2 cv" href="https://malinanderson97.github.io/CV/">
+    <a class="g s2 cv" data-cursor="Open" href="https://malinanderson97.github.io/CV/">
       <svg viewBox="0 0 120 150" class="doc"><rect x="10" y="6" width="100" height="138" rx="8"/><path d="M26 30h50M26 48h68M26 60h60M26 78h68M26 90h44M26 108h68M26 120h56" pathLength="100"/></svg>
       <span class="t">Curriculum vitae</span><h3>My CV →</h3><p>Education, experience and every project in full.</p></a>
     <div class="g s2"><span class="t">About</span><h3>PPE, third year</h3><p>Monetary policy, financial econometrics, ethics. Co-founded the PPE society. Salsa on weekends.</p></div>
@@ -287,6 +327,139 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%2)*90+'ms';io.observe(el)});
 // demo cards prefill the contact form
 document.querySelectorAll('[data-subject]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('subj').value='Demo request: '+a.dataset.subject;const m=document.getElementById('msg');if(!m.value)m.value="Hi Malin, I'd love to see a demo of "+a.dataset.subject+'.'}));
+
+// ---------- intro, pixel name, project reel, cursor ----------
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = {
+  M:['10001','11011','10101','10101','10001','10001','10001'], A:['01110','10001','10001','11111','10001','10001','10001'],
+  L:['10000','10000','10000','10000','10000','10000','11111'], I:['11111','00100','00100','00100','00100','00100','11111'],
+  N:['10001','11001','10101','10101','10011','10001','10001'], D:['11110','10001','10001','10001','10001','10001','11110'],
+  E:['11111','10000','10000','11110','10000','10000','11111'], R:['11110','10001','10001','11110','10100','10010','10001'],
+  S:['01111','10000','10000','01110','00001','00001','11110'], O:['01110','10001','10001','10001','10001','10001','01110']
+};
+const mark = document.getElementById('mark'), mctx = mark.getContext('2d');
+let cells = [], cs = 0, dpr = 1, ptr = {x: -1e4, y: -1e4}, t0 = 0, started = false, markOn = true;
+function layout() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = mark.clientWidth; cs = W / 47; const H = cs * 16;
+  mark.width = W * dpr; mark.height = H * dpr; mark.style.height = H + 'px';
+  cells = [];
+  ['MALIN', 'ANDERSON'].forEach((word, li) => [...word].forEach((ch, ci) => G[ch].forEach((row, ry) => [...row].forEach((b, rx) => {
+    const gx = ci * 6 + rx, gy = li * 9 + ry;
+    if (b === '1') cells.push({gx, gy, d: Math.random() * .7 + gx / 47 * .5, ox: 0, oy: 0});
+  }))));
+}
+function drawMark(now) {
+  requestAnimationFrame(drawMark);
+  if (!started || !markOn) return;
+  const t = (now - t0) / 1000, r = mark.getBoundingClientRect(), px = ptr.x - r.left, py = ptr.y - r.top, R = cs * 5, gap = Math.max(1, cs * .08);
+  mctx.setTransform(dpr, 0, 0, dpr, 0, 0); mctx.clearRect(0, 0, r.width, r.height);
+  for (const c of cells) {
+    let k = reduce ? 1 : Math.min(1, Math.max(0, (t - c.d) / .35)); if (k <= 0) continue; k = 1 - Math.pow(1 - k, 3);
+    const cx = (c.gx + .5) * cs, cy = (c.gy + .5) * cs, dx = cx - px, dy = cy - py, dist = Math.hypot(dx, dy) || 1;
+    const hot = dist < R ? 1 - dist / R : 0;
+    c.ox += (dx / dist * hot * cs * 1.3 - c.ox) * .14; c.oy += (dy / dist * hot * cs * 1.3 - c.oy) * .14;
+    const sz = (cs - gap) * k * (1 - hot * .4), sweep = Math.sin(c.gx * .12 + c.gy * .05 - t * .9);
+    mctx.fillStyle = hot > .04 ? `hsl(${265 - c.gx * 1.7},95%,72%)` : sweep > .93 ? '#c4b5fd' : '#fff';
+    mctx.fillRect(cx + c.ox - sz / 2, cy + c.oy - sz / 2, sz, sz);
+  }
+}
+layout(); addEventListener('resize', layout); requestAnimationFrame(drawMark);
+addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; }, {passive: true});
+addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') ptr.x = ptr.y = -1e4; });
+new IntersectionObserver(([e]) => markOn = e.isIntersecting).observe(mark);
+
+// project reel: clips change through a pixel dissolve
+const clips = [
+  {src: 'media/ready72.mp4', t: 'Ready72', u: 'https://www.ready72.uk'},
+  {src: 'media/tracers.mp4', t: 'Tracers', u: 'https://tracers-two.vercel.app'},
+  {src: 'media/alex.mp4', t: 'Alexandria Drive', u: 'https://malinanderson97.github.io/Alexandria-Drive/'},
+  {src: 'media/cv.mp4', t: 'My CV', u: 'https://malinanderson97.github.io/CV/'}
+];
+const vids = clips.map(c => { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = c.src; return v; });
+const reel = document.getElementById('reel'), rc = document.getElementById('reelc'), rctx = rc.getContext('2d');
+const small = document.createElement('canvas'), sctx = small.getContext('2d');
+let cur = 0, swAt = -1, switched = true, reelOn = true;
+const HOLD = 5200, TR = 1000;
+function caption(i) { document.getElementById('rn').textContent = String(i + 1).padStart(2, '0') + ' / 0' + clips.length; document.getElementById('rt').textContent = clips[i].t; reel.href = clips[i].u; }
+function drawReel(now) {
+  requestAnimationFrame(drawReel);
+  if (!started || !reelOn) return;
+  if (swAt < 0) { swAt = now - HOLD - TR / 2; vids[0].play().catch(() => {}); }
+  const el = now - swAt; let px = 1;
+  if (el > HOLD) {
+    const p = (el - HOLD) / TR;
+    if (p >= 1) { swAt = now; switched = false; }
+    else {
+      if (p >= .5 && !switched) { vids[cur].pause(); cur = (cur + 1) % clips.length; vids[cur].currentTime = 0; vids[cur].play().catch(() => {}); caption(cur); switched = true; }
+      px = 1 + Math.sin(p * Math.PI) * 46;
+    }
+  }
+  const v = vids[cur]; if (v.readyState < 2) return;
+  if (px < 1.5) { rctx.imageSmoothingEnabled = true; rctx.drawImage(v, 0, 0, 960, 600); }
+  else {
+    const w = Math.max(2, Math.round(960 / px)), h = Math.max(2, Math.round(600 / px));
+    if (small.width !== w) { small.width = w; small.height = h; }
+    sctx.drawImage(v, 0, 0, w, h); rctx.imageSmoothingEnabled = false; rctx.drawImage(small, 0, 0, w, h, 0, 0, 960, 600);
+  }
+}
+requestAnimationFrame(drawReel);
+new IntersectionObserver(([e]) => { reelOn = e.isIntersecting; if (started) reelOn ? vids[cur].play().catch(() => {}) : vids[cur].pause(); }).observe(reel);
+
+// intro: a counter, then the screen breaks into pixels and clears
+function startPage() { if (started) return; started = true; t0 = performance.now(); document.body.classList.add('ready'); }
+const intro = document.getElementById('intro');
+if (reduce || sessionStorage.getItem('ma-intro')) { intro.remove(); startPage(); }
+else {
+  sessionStorage.setItem('ma-intro', '1');
+  const ic = intro.querySelector('canvas'), ictx = ic.getContext('2d'), pct = document.getElementById('pct');
+  const S = innerWidth < 600 ? 34 : 52, iw = innerWidth, ih = innerHeight, cols = Math.ceil(iw / S), rows = Math.ceil(ih / S);
+  ic.width = iw * dpr; ic.height = ih * dpr; ictx.scale(dpr, dpr);
+  const tiles = []; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) tiles.push({x, y, d: ((rows - y) / rows + x / cols) * .32 + Math.random() * .28});
+  const hues = ['#6d28d9', '#0ea5e9', '#f43f5e', '#22d3ee'];
+  let i0 = performance.now(), out = 0, skip = false;
+  addEventListener('pointerdown', () => skip = true, {once: true}); addEventListener('keydown', () => skip = true, {once: true});
+  (function frame(now) {
+    const t = (now - i0) / 1000;
+    ictx.clearRect(0, 0, iw, ih);
+    if (!out) {
+      const p = skip ? 1 : Math.min(1, t / 1.5), e = 1 - Math.pow(1 - p, 2);
+      pct.textContent = String(Math.round(e * 100)).padStart(2, '0');
+      ictx.fillStyle = '#07060f'; ictx.fillRect(0, 0, iw, ih);
+      for (let n = 0; n < 10; n++) { const tl = tiles[(Math.random() * tiles.length) | 0]; ictx.globalAlpha = .12 + Math.random() * .2; ictx.fillStyle = hues[n % 4]; ictx.fillRect(tl.x * S + 1, tl.y * S + 1, S - 2, S - 2); }
+      ictx.globalAlpha = 1;
+      if (p >= 1) { out = now; intro.classList.add('out'); startPage(); }
+    } else {
+      const u = (now - out) / 1000; let left = 0;
+      ictx.fillStyle = '#07060f';
+      for (const tl of tiles) {
+        const k = Math.min(1, Math.max(0, (u - tl.d) / .3)); if (k >= 1) continue; left++;
+        const s = S * (1 - k * k) + .5; ictx.fillRect(tl.x * S + (S - s) / 2, tl.y * S + (S - s) / 2, s, s);
+      }
+      if (!left) { intro.remove(); return; }
+    }
+    requestAnimationFrame(frame);
+  })(i0);
+}
+
+// cursor: a small dot, which turns into a labelled circle over projects
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const b = document.body, dot = document.querySelector('.cur'), lab = document.querySelector('.cur-l'), ls = lab.querySelector('span');
+  b.classList.add('cc');
+  let x = -100, y = -100, dx = x, dy = y, lx = x, ly = y;
+  addEventListener('pointermove', e => {
+    x = e.clientX; y = e.clientY; const t = e.target, l = t.closest && t.closest('[data-cursor]');
+    b.classList.toggle('on-l', !!l); if (l) ls.textContent = l.dataset.cursor;
+    b.classList.toggle('on-a', !l && !!t.closest('a,button'));
+    b.classList.toggle('on-f', !!t.closest('input,textarea'));
+  }, {passive: true});
+  document.addEventListener('mouseleave', () => { x = y = -100; b.classList.remove('on-l', 'on-a'); });
+  (function follow() {
+    dx += (x - dx) * .4; dy += (y - dy) * .4; lx += (x - lx) * .16; ly += (y - ly) * .16;
+    dot.style.translate = dx + 'px ' + dy + 'px'; lab.style.translate = lx + 'px ' + ly + 'px';
+    requestAnimationFrame(follow);
+  })();
+}
 </script>
 </body>
 </html>
